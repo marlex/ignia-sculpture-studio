@@ -10,6 +10,7 @@ import { getWorkBySlug, WORKS } from "@/data/igniaWorks";
 import { fetchDbWorkBySlug, type DbWork } from "@/lib/dbArtworks";
 import { ChevronLeft, ChevronRight, MessageCircle, Link2, Mail, ChevronDown, Info, X } from "lucide-react";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
+import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
 import { BIOS } from "@/pages/PerfilEscultor";
 import { artistSlug } from "@/lib/artistSlug";
 import { supabase } from "@/integrations/supabase/client";
@@ -249,15 +250,14 @@ const ObraDetalle = () => {
                 <>
                   {/* Crossfade stack */}
                   {photos.map((src, i) => (
-                    <img
+                    <AdaptiveImage
                       key={i}
                       src={src}
                       alt={`${o.title}, ${i + 1}`}
                       loading={i === 0 ? "eager" : "lazy"}
-                      fetchpriority={i === 0 ? "high" : "low"}
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-200"
-                      style={{ opacity: i === idx ? 1 : 0 }}
+                      fetchPriority={i === 0 ? "high" : "low"}
+                      wrapperClassName="absolute inset-0 transition-opacity duration-200"
+                      wrapperStyle={{ opacity: i === idx ? 1 : 0 }}
                     />
                   ))}
                   <ExpandButton onClick={() => setLightbox({ src: photos[idx], alt: `${o.title}, ${idx + 1}` })} />
@@ -657,8 +657,8 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {others.map(w => (
                   <Link key={w.slug} to={`/obra/${w.slug}`} className="group block">
-                    <div className="aspect-square bg-secondary overflow-hidden mb-3">
-                      <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" />
+                    <div className="relative aspect-square bg-secondary overflow-hidden mb-3">
+                      <AdaptiveImage src={w.image} alt={w.title} className="transition-transform duration-300 group-hover:scale-[1.02]" />
                     </div>
                     <div className="font-body text-[14px] text-ink">{w.title}</div>
                     <div className="font-body text-[14px] text-ink">{w.price}</div>

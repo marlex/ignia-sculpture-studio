@@ -9,6 +9,7 @@ import { Seo } from "@/components/Seo";
 import { fetchDbArtistBySlug, type DbArtistProfile, type DbWork } from "@/lib/dbArtworks";
 import { StickyIndex } from "@/components/ignia/sculptor-profile/StickyIndex";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
+import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
 
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then((m) => ({ default: m.GlbViewer })));
 
@@ -166,7 +167,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
                   </Suspense>
                 ) : (
                   <div className="relative h-full overflow-hidden bg-secondary">
-                    <img src={roundWork.image} alt={roundWork.title} loading="lazy" className="w-full h-full object-cover object-top" />
+                    <AdaptiveImage src={roundWork.image} alt={roundWork.title} />
                     <ExpandButton onClick={() => setLightbox({ src: roundWork.image, alt: roundWork.title })} />
                   </div>
                 )}
@@ -201,7 +202,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
                 return (
                   <article key={w.id} className={isWide ? "md:col-span-2" : ""}>
                     <Link to={`/obra/${w.slug}`} className={`relative block overflow-hidden bg-secondary mb-5 ${isWide ? "aspect-[4/5] md:aspect-[21/9]" : "aspect-[4/5]"}`}>
-                      <img src={w.image} alt={w.title} loading="lazy" className="w-full h-full object-cover object-top" />
+                      <AdaptiveImage src={w.image} alt={w.title} />
                       <ExpandButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLightbox({ src: w.image, alt: w.title }); }} />
                     </Link>
                     <div>

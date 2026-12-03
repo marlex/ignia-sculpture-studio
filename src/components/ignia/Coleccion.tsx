@@ -7,6 +7,7 @@ import { fetchApprovedDbWorks, type DbWork } from "@/lib/dbArtworks";
 import { artistSlug } from "@/lib/artistSlug";
 import { Maximize2, X, Search } from "lucide-react";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
+import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
 import {
   Sheet,
   SheetContent,
@@ -272,10 +273,10 @@ export const Coleccion = ({ showHeader = false, limit }: ColeccionProps) => {
               to={`/obra/${featured.slug}`}
               className="block relative md:col-span-2 aspect-[4/5] md:aspect-[16/10] overflow-hidden bg-secondary"
             >
-              <img
+              <AdaptiveImage
                 src={featured.heroImage || featured.image}
                 alt={featured.title}
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                className="transition-transform duration-700 group-hover:scale-[1.02]"
               />
               <ExpandButton
                 onClick={(e) => {
@@ -351,7 +352,7 @@ className="font-body text-[12px] font-normal tracking-[0.22em] uppercase border 
           return (
             <article key={o.slug} className="bg-white group">
               <Link to={`/obra/${o.slug}`} className="block relative aspect-[4/5] overflow-hidden bg-secondary">
-                <img src={o.image} alt={o.title} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                <AdaptiveImage src={o.image} alt={o.title} className="transition-transform duration-700 group-hover:scale-[1.03]" />
                 <ExpandButton
                   onClick={(e) => {
                     e.preventDefault();
