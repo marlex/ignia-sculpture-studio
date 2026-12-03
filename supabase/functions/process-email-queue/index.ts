@@ -26,6 +26,7 @@ async function sendResendEmail(
     html: string
     text: string
     message_id?: string
+    reply_to?: string
   }
 ): Promise<void> {
   const res = await fetch('https://api.resend.com/emails', {
@@ -41,6 +42,7 @@ async function sendResendEmail(
       subject: payload.subject,
       html: payload.html,
       text: payload.text,
+      ...(payload.reply_to ? { reply_to: payload.reply_to } : {}),
     }),
   })
 
@@ -299,6 +301,7 @@ Deno.serve(async (req) => {
           html: payload.html,
           text: payload.text,
           message_id: payload.message_id,
+          reply_to: payload.reply_to,
         })
 
         // Log success

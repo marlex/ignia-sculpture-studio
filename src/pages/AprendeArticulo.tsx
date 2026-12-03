@@ -9,6 +9,39 @@ import NotFound from "@/pages/NotFound";
 import { Seo } from "@/components/Seo";
 
 const SITE_BASE = "https://igniagallery.com";
+const INTERNAL_ORIGIN = "https://igniainstitution.com";
+
+// Parses lightweight "[label](url)" markdown links inside plain body text.
+// Links to igniainstitution.com stay in-app (react-router Link); anything
+// else opens in a new tab without nofollow, per editorial policy.
+const renderRich = (text: string) => {
+  const parts: (string | JSX.Element)[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = re.exec(text))) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
+    const [, label, href] = match;
+    if (href.startsWith(INTERNAL_ORIGIN)) {
+      const to = href.slice(INTERNAL_ORIGIN.length) || "/";
+      parts.push(
+        <Link key={key++} to={to} className="underline hover:opacity-65 transition-opacity">
+          {label}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a key={key++} href={href} target="_blank" rel="noopener" className="underline hover:opacity-65 transition-opacity">
+          {label}
+        </a>
+      );
+    }
+    lastIndex = re.lastIndex;
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
+};
 
 const IMAGE_CREDIT_STYLE: CSSProperties = {
   fontFamily: "Hanken Grotesk, sans-serif",
@@ -50,7 +83,7 @@ const AprendeArticuloPage = () => {
 
   const content = article ? article[lang] : null;
   const plainText = content ? content.body.filter((b) => b.type === "p").map((b) => b.text).join(" ") : "";
-  const description = plainText.slice(0, 150);
+  const description = content?.metaDescription ?? plainText.slice(0, 150);
   const title = content ? `${content.titulo} · Ignia Institution` : "";
   const url = `${SITE_BASE}/aprende/${slug}`;
   const image = article ? (article.img.startsWith("http") ? article.img : `${SITE_BASE}${article.img}`) : "";
@@ -106,9 +139,21 @@ const AprendeArticuloPage = () => {
               <Link key={i} to={b.to} className="link-arrow self-start">
                 {b.label}
               </Link>
+            ) : b.type === "ol" ? (
+              <ol key={i} className="list-decimal pl-5 flex flex-col gap-3 font-body text-[17px] font-normal text-ink leading-relaxed">
+                {b.items.map((item, j) => <li key={j}>{renderRich(item)}</li>)}
+              </ol>
+            ) : b.type === "ul" ? (
+              <ul key={i} className="list-disc pl-5 flex flex-col gap-2 font-body text-[14px] font-normal text-gray leading-relaxed">
+                {b.items.map((item, j) => <li key={j}>{renderRich(item)}</li>)}
+              </ul>
+            ) : b.type === "small" ? (
+              <p key={i} className="font-body text-[13px] font-normal text-muted-line leading-relaxed italic">
+                {b.text}
+              </p>
             ) : (
               <p key={i} className="font-body text-[17px] font-normal text-ink leading-relaxed">
-                {b.text}
+                {renderRich(b.text)}
               </p>
             )
           )}

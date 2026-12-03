@@ -61,6 +61,7 @@ export default function PerfilArtista() {
         savedMsg: "Ya puedes publicar tu primera obra.",
         goPublish: "Publicar una obra",
         errMsg: "Hubo un error al guardar. Inténtalo de nuevo.",
+        help: "¿Tienes dudas? Escríbenos a",
       }
     : {
         title: "Complete your artist profile",
@@ -76,6 +77,7 @@ export default function PerfilArtista() {
         savedMsg: "You can now publish your first work.",
         goPublish: "Publish a work",
         errMsg: "There was an error saving. Please try again.",
+        help: "Questions? Write to us at",
       };
 
   useEffect(() => {
@@ -243,6 +245,12 @@ export default function PerfilArtista() {
               >
                 {loading ? t.sending : t.submit}
               </button>
+              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#999", marginTop: 16, textAlign: "center" }}>
+                {t.help}{" "}
+                <a href="mailto:hello@igniainstitution.com" style={{ color: "#999", textDecoration: "underline" }}>
+                  hello@igniainstitution.com
+                </a>
+              </p>
             </form>
           )}
         </section>

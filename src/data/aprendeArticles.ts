@@ -9,7 +9,10 @@ import cristinaIglesiasPortrait from "@/assets/aprende-cristina-iglesias-puertas
 export type AprendeBlock =
   | { type: "h2"; text: string }
   | { type: "p"; text: string }
-  | { type: "link"; label: string; to: string };
+  | { type: "link"; label: string; to: string }
+  | { type: "ol"; items: string[] }
+  | { type: "ul"; items: string[] }
+  | { type: "small"; text: string };
 
 export interface AprendeArticle {
   slug: string;
@@ -26,6 +29,7 @@ export interface AprendeArticle {
     tag: string;
     titulo: string;
     extracto: string;
+    metaDescription?: string;
     tiempo: string;
     fechaLabel: string;
     body: AprendeBlock[];
@@ -34,6 +38,7 @@ export interface AprendeArticle {
     tag: string;
     titulo: string;
     extracto: string;
+    metaDescription?: string;
     tiempo: string;
     fechaLabel: string;
     body: AprendeBlock[];
@@ -47,52 +52,128 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
     imgPosition: "object-top",
     fecha: "2026-08-20",
     autor: "Ignia Editorial",
-    featuredWorks: ["pliegue-iii", "arco", "quietud-alabastro"],
+    featuredWorks: [],
     featuredArtists: ["Alba Costa", "Helena Vázquez", "Inés Ferrer"],
     es: {
       tag: "Para coleccionistas",
-      titulo: "Invertir en escultura: la categoría artística que el mercado aún no ha tasado",
-      extracto: "Por qué la escultura sigue al margen de los índices del mercado del arte y por qué eso es una oportunidad.",
-      tiempo: "6 min de lectura",
+      titulo: "Invertir en escultura: qué hace que una pieza merezca ser tuya",
+      extracto: "Qué le da valor a una escultura, cómo leer ediciones y procedencia, y cómo elegir una pieza que querrás conservar toda la vida.",
+      metaDescription: "Qué le da valor a una escultura, cómo leer ediciones y procedencia, y cómo elegir una pieza que querrás conservar toda la vida.",
+      tiempo: "7 min de lectura",
       fechaLabel: "20 de agosto de 2026",
       body: [
-        { type: "p", text: "Cuando se habla de coleccionar arte con visión de largo plazo, la conversación suele centrarse casi siempre en la pintura. Los índices de mercado, los informes anuales, las conversaciones entre patrimonios: todo gira en torno al lienzo. La escultura queda casi siempre fuera de esa conversación. No porque valga menos. Sino porque nadie se ha tomado el tiempo de contar su historia como corresponde." },
-        { type: "p", text: "En Ignia creemos que esa omisión es, en sí misma, una oportunidad." },
+        { type: "p", text: "Imagina una sala con dos obras de arte. Una cuelga de la pared. La otra está de pie en el centro de la sala, y tú caminas a su alrededor. La luz cambia mientras te mueves. Ves su parte de atrás, su sombra, las marcas de las manos que la crearon." },
+        { type: "p", text: "Ese es el poder de la escultura: no se queda en tu espacio, lo comparte contigo. Y para los coleccionistas que piensan a largo plazo, es una de las categorías más gratificantes de entender." },
+        { type: "p", text: "Esta guía te muestra qué le da valor a una escultura, y qué debes mirar antes de comprar." },
 
-        { type: "h2", text: "Un mercado que se contrae, no que desaparece" },
-        { type: "p", text: "El Art Basel & UBS Global Art Market Report 2025 registró una caída del 12% en las ventas globales de arte, hasta unos 57.500 millones de dólares en 2024, tras una disminución del 4% en 2023. Un mercado en contracción no es un mercado agonizante: es un mercado que se vuelve más selectivo, donde el juicio importa más que el impulso." },
-        { type: "p", text: "El Deloitte Art & Finance Report estimaba en 2023 que el patrimonio de ultra alta renta invertido en arte y coleccionables rondaba los 2,17 billones de dólares en 2022, con proyección de alcanzar los 2,86 billones en 2026. El arte sigue ocupando un lugar creciente en la forma de pensar la riqueza." },
+        { type: "h2", text: "El mercado, en números claros" },
+        { type: "p", text: "El mercado global del arte volvió a crecer en 2025. Las ventas subieron un 4%, hasta unos 59.600 millones de dólares, según el [Art Basel & UBS Art Market Report 2026](https://www.artbasel.com/stories/the-art-basel-and-ubs-global-art-market-report-2026), tras dos años de caída." },
+        { type: "p", text: "El arte también ocupa un lugar cada vez mayor en la forma en que se gestiona el patrimonio. El [Deloitte Art & Finance Report 2025](https://www.deloitte.com/lu/en/services/financial-advisory/research/art-finance-report.html) estima que el arte y los objetos de colección en manos de las personas con mayor patrimonio del mundo pasaron de 2,17 billones de dólares en 2022 a 2,56 billones en 2024, y podrían alcanzar unos 3,47 billones hacia 2030. El mismo informe prevé que cerca de 1 billón de dólares en arte y objetos de colección pasen a la siguiente generación en la próxima década." },
 
-        { type: "h2", text: "Qué sostiene el valor de una escultura" },
-        { type: "p", text: "A diferencia de un cuadro, el valor de una escultura se vincula a factores verificables: la trayectoria del artista, la procedencia documentada, el estado y la técnica ,la pátina de un bronce, el corte de un mármol, y, sobre todo, la autenticidad certificada. Ahí es donde la mayoría de plataformas fallan." },
-        { type: "p", text: "Cada obra en Ignia lleva un certificado de autenticidad respaldado por blockchain a través de Verisart: cuando llegue el momento de vender, el comprador podrá verificar su origen sin depender de tu palabra, ni de la nuestra." },
+        { type: "h2", text: "Dónde encaja la escultura" },
+        { type: "p", text: "La escultura es un campo acotado: alrededor del 15% del valor del arte contemporáneo vendido en subasta, según [Artprice](https://artprice.com/artprice-reports/the-contemporary-art-market-report-2019/general-synopsis). Menos obras, más atención, y un mercado donde el conocimiento marca una diferencia real. Los coleccionistas que aprenden a leer una escultura eligen con confianza." },
 
-        { type: "h2", text: "Un ejemplo concreto" },
-        { type: "p", text: "Laura, de Maudie Brady, bronce, € 9.990, es exactamente eso: una pieza única, con procedencia documentada (la escultura original, de tamaño natural, fue adquirida por el Museo MEAM de Barcelona) y un certificado verificable desde el primer día." },
-        { type: "link", label: "Ver la obra →", to: "/obra/db-38dfe98c-d3f4-4ecd-8784-0d0b7c1168a7" },
+        { type: "h2", text: "Qué le da valor a una escultura" },
+        { type: "p", text: "No necesitas ser un experto. Necesitas saber qué mirar." },
+        { type: "p", text: "El artista. Su formación, dónde ha expuesto, quién ha coleccionado su obra. Una carrera se construye pieza a pieza, y puedes seguirla. [Conoce a los escultores](https://igniainstitution.com/escultores)." },
+        { type: "p", text: "Pieza única o edición. Una pieza única es la única que existe. Una edición es una pequeña serie de fundiciones del mismo molde, y cada una de ellas es un original. En bronce, lo habitual son ocho fundiciones numeradas más cuatro pruebas de artista, doce en total. Un número como 3/8 significa la tercera de ocho. EA o PA significa prueba de artista." },
+        { type: "p", text: "Material y ejecución. Un bronce fundido a la cera perdida, un mármol tallado o una cerámica esmaltada llevan cada uno horas de trabajo especializado que se pueden ver." },
+        { type: "p", text: "Estado de conservación. La pátina es la piel de un bronce: toma tiempo y química construirla, y nunca debería pulirse hasta eliminarla. Fíjate en grietas, reparaciones y una base estable." },
+        { type: "p", text: "Procedencia. Quién la hizo, quién la ha tenido, dónde se ha expuesto. La procedencia es la biografía de la obra, y cada factura es una página de ella." },
+
+        { type: "h2", text: "Cinco preguntas antes de comprar" },
+        { type: "ol", items: [
+          "¿Es una pieza única o parte de una edición? Si es una edición, ¿cuántas fundiciones existen y qué número tiene la tuya?",
+          "¿Qué marcas lleva? Una firma, un número y, en el caso del bronce, el sello de la fundición. Suelen estar en la base.",
+          "¿Qué documentos la acompañan? Un certificado, la factura y su historial de propietarios y exposiciones.",
+          "¿Dónde va a vivir? Revisa sus dimensiones y su peso, si puede estar al aire libre, y si tu suelo o peana puede sostenerla.",
+          "¿Qué incluye el precio? Impuestos, envío, seguro y, si hace falta, instalación.",
+        ] },
+
+        { type: "h2", text: "Lo que realmente significa invertir en arte" },
+        { type: "p", text: "El arte es un tipo de activo distinto. No se negocia a diario, y su valor se construye con el tiempo, a través de la carrera del artista, la calidad de la obra y la solidez de su documentación. Por eso las mejores colecciones se construyen con criterio, no con prisa." },
+        { type: "p", text: "El retorno más valioso es el que vives cada día: un objeto real, hecho por una persona real, que ves todos los días. Es también la razón por la que compran los nuevos coleccionistas. Según [Artlyst](https://artlyst.com/?p=196012), el 57% de los coleccionistas millennial y el 55% de la Generación Z dicen que apoyar a los artistas es su principal motivo." },
+        { type: "p", text: "La regla del coleccionista es sencilla: elige la pieza que conservarías toda la vida." },
+
+        { type: "h2", text: "Ignia Institution" },
+        { type: "p", text: "Ignia Institution se dedica únicamente a la escultura. Cada obra se presenta con sus dimensiones y su peso, y en 3D cuando existe un modelo, para que puedas verla desde todos los lados antes de que llegue a tu casa." },
+        { type: "p", text: "Antes de pagar, ves el precio completo: la obra con IVA, envío y seguro, y el plazo estimado de entrega." },
+        { type: "p", text: "Cada obra lleva un certificado firmado por el artista y registrado en Ignia mediante blockchain. Es un registro permanente de lo que el artista declaró sobre la obra, y cuándo, y permanece con la obra si alguna vez cambia de manos." },
+
+        { type: "h2", text: "Empieza mirando" },
+        { type: "p", text: "Bronce, piedra, mármol, cerámica. Cada pieza con su ficha técnica, su certificado y su precio completo a la vista." },
+        { type: "link", label: "Descubre la colección →", to: "/coleccion" },
+
+        { type: "small", text: "Este artículo es solo informativo y no constituye asesoría financiera." },
+
+        { type: "h2", text: "Fuentes" },
+        { type: "ul", items: [
+          "[Art Basel & UBS, The Art Basel and UBS Art Market Report 2026, Arts Economics](https://www.artbasel.com/stories/the-art-basel-and-ubs-global-art-market-report-2026)",
+          "[Deloitte Private y ArtTactic, Art & Finance Report 2025](https://www.deloitte.com/lu/en/services/financial-advisory/research/art-finance-report.html)",
+          "[Artprice, Contemporary Art Market Report](https://artprice.com/artprice-reports/the-contemporary-art-market-report-2019/general-synopsis)",
+          "[Artlyst, the art market below $50,000](https://artlyst.com/?p=196012)",
+        ] },
       ],
     },
     en: {
       tag: "For collectors",
-      titulo: "Investing in Sculpture: The Art Category the Market Hasn't Priced In Yet",
-      extracto: "Why sculpture remains outside art-market indices, and why that is an opportunity.",
-      tiempo: "6 min read",
+      titulo: "Investing in Sculpture: What Makes a Piece Worth Owning",
+      extracto: "What gives a sculpture its value, how to read editions and provenance, and how to choose a piece you'll want to own for life.",
+      metaDescription: "What gives a sculpture its value, how to read editions and provenance, and how to choose a piece you'll want to own for life.",
+      tiempo: "7 min read",
       fechaLabel: "August 20, 2026",
       body: [
-        { type: "p", text: "When people talk about collecting art with the long term in mind, the conversation is almost always about painting. Market indices, annual reports, wealth conversations, it all centers on canvas. Sculpture is almost always left out of that conversation. Not because it's worth less. Because no one has taken the time to tell its story properly." },
-        { type: "p", text: "At Ignia, we believe that omission is itself an opportunity." },
+        { type: "p", text: "Picture a room with two works of art in it. One hangs on the wall. The other stands in the middle of the room, and you walk around it. The light shifts as you move. You see its back, its shadow, the marks of the hands that made it." },
+        { type: "p", text: "That is the power of sculpture: it doesn't sit in your space, it shares it. And for collectors who think long term, it is one of the most rewarding categories to understand." },
+        { type: "p", text: "This guide shows you what gives a sculpture its value, and what to look for before you buy." },
 
-        { type: "h2", text: "A market that's contracting, not disappearing" },
-        { type: "p", text: "The Art Basel & UBS Global Art Market Report 2025 recorded a 12% drop in global art sales, to an estimated $57.5 billion in 2024, following a 4% decline in 2023. A contracting market isn't a dying market, it's a market becoming more selective, where judgment matters more than momentum." },
-        { type: "p", text: "The Deloitte Art & Finance Report estimated in 2023 that ultra-high-net-worth wealth held in art and collectibles was around $2.17 trillion in 2022, projected to reach $2.86 trillion by 2026, art continues to play a growing role in how wealth is thought about." },
+        { type: "h2", text: "The market, in clear numbers" },
+        { type: "p", text: "The global art market grew again in 2025. Sales rose 4% to an estimated $59.6 billion, according to the [Art Basel & UBS Art Market Report 2026](https://www.artbasel.com/stories/the-art-basel-and-ubs-global-art-market-report-2026), after two years of decline." },
+        { type: "p", text: "Art also holds a growing place in how wealth is managed. [Deloitte's Art & Finance Report 2025](https://www.deloitte.com/lu/en/services/financial-advisory/research/art-finance-report.html) estimates that the art and collectibles held by the world's wealthiest individuals rose from $2.17 trillion in 2022 to $2.56 trillion in 2024, and could reach around $3.47 trillion by 2030. The same report expects close to $1 trillion in art and collectibles to pass to the next generation over the coming decade." },
 
-        { type: "h2", text: "What sustains the value of a sculpture" },
-        { type: "p", text: "Unlike a painting, its value is tied to verifiable factors: the artist's trajectory, documented provenance, condition and technique, the patina on a bronze, the carving of a marble, and, above all, certified authenticity. This is where most platforms fall short." },
-        { type: "p", text: "Every work on Ignia carries a blockchain-backed certificate of authenticity through Verisart: when the time comes to sell, the buyer can verify its origin without relying on your word, or ours." },
+        { type: "h2", text: "Where sculpture fits" },
+        { type: "p", text: "Sculpture is a focused field: around 15% of the value of contemporary art sold at auction, according to [Artprice](https://artprice.com/artprice-reports/the-contemporary-art-market-report-2019/general-synopsis). Fewer works, closer attention, and a market where knowledge makes a real difference. Collectors who learn to read a sculpture choose with confidence." },
 
-        { type: "h2", text: "A concrete example" },
-        { type: "p", text: "Laura, by Maudie Brady, bronze, €9,990, is exactly this: a unique piece, with documented provenance (the original, life-size sculpture was acquired by the MEAM Museum in Barcelona) and a verifiable certificate from day one." },
-        { type: "link", label: "View the work →", to: "/obra/db-38dfe98c-d3f4-4ecd-8784-0d0b7c1168a7" },
+        { type: "h2", text: "What gives a sculpture its value" },
+        { type: "p", text: "You don't need to be an expert. You need to know what to look at." },
+        { type: "p", text: "The artist. Their training, where they've exhibited, who has collected their work. A career is built piece by piece, and you can follow it. [Meet the sculptors](https://igniainstitution.com/escultores)." },
+        { type: "p", text: "Unique or edition. A unique piece is the only one in existence. An edition is a small series of casts from the same mould, and every one of them is an original. For bronze, the usual standard is eight numbered casts plus four artist's proofs, twelve in total. A number like 3/8 means the third of eight. EA or AP means artist's proof." },
+        { type: "p", text: "Material and making. A bronze cast by the lost-wax method, a carved marble or a glazed ceramic each carry hours of skilled work you can see." },
+        { type: "p", text: "Condition. Patina is the skin of a bronze: it takes time and chemistry to build, and it should never be polished away. Look for cracks, repairs and a stable base." },
+        { type: "p", text: "Provenance. Who made it, who has owned it, where it has been shown. Provenance is the work's biography, and every invoice is a page of it." },
+
+        { type: "h2", text: "Five questions to ask before you buy" },
+        { type: "ol", items: [
+          "Is it unique or part of an edition? If it's an edition, how many casts exist, and which number is yours?",
+          "What marks does it carry? A signature, a number and, for bronze, the foundry stamp. They're usually on the base.",
+          "What documents come with it? A certificate, the invoice, and its history of owners and exhibitions.",
+          "Where will it live? Check its dimensions and weight, whether it can stand outdoors, and whether your floor or plinth can hold it.",
+          "What does the price include? Taxes, shipping, insurance and, if needed, installation.",
+        ] },
+
+        { type: "h2", text: "What investing in art really means" },
+        { type: "p", text: "Art is a different kind of asset. It isn't traded every day, and its value is built over time, through the artist's career, the quality of the work and the strength of its documentation. That's why the best collections are built with judgment, not haste." },
+        { type: "p", text: "The most valuable return is the one you live with: a real object, made by a real person, that you see every day. It's also why new collectors buy. According to [Artlyst](https://artlyst.com/?p=196012), 57% of millennial collectors and 55% of Gen Z collectors say supporting artists is their main reason." },
+        { type: "p", text: "The collector's rule is simple: choose the piece you would keep for life." },
+
+        { type: "h2", text: "Ignia Institution" },
+        { type: "p", text: "Ignia Institution is dedicated only to sculpture. Every work is presented with its dimensions and weight, and in 3D when a model exists, so you can see it from every side before it reaches your home." },
+        { type: "p", text: "Before you pay, you see the full price: the work with VAT, shipping and insurance, and the estimated delivery time." },
+        { type: "p", text: "Every work carries a certificate signed by the artist and registered at Ignia on blockchain. It is a permanent record of what the artist declared about the work, and when, and it stays with the work if it ever changes hands." },
+
+        { type: "h2", text: "Start by looking" },
+        { type: "p", text: "Bronze, stone, marble, ceramic. Every piece with its technical sheet, its certificate and its full price in view." },
+        { type: "link", label: "Discover the collection →", to: "/coleccion" },
+
+        { type: "small", text: "This article is for information only and does not constitute financial advice." },
+
+        { type: "h2", text: "Sources" },
+        { type: "ul", items: [
+          "[Art Basel & UBS, The Art Basel and UBS Art Market Report 2026, Arts Economics](https://www.artbasel.com/stories/the-art-basel-and-ubs-global-art-market-report-2026)",
+          "[Deloitte Private and ArtTactic, Art & Finance Report 2025](https://www.deloitte.com/lu/en/services/financial-advisory/research/art-finance-report.html)",
+          "[Artprice, Contemporary Art Market Report](https://artprice.com/artprice-reports/the-contemporary-art-market-report-2019/general-synopsis)",
+          "[Artlyst, the art market below $50,000](https://artlyst.com/?p=196012)",
+        ] },
       ],
     },
   },

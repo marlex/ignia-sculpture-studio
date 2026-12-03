@@ -431,6 +431,12 @@ export default function Publicar() {
           >
             {loading ? "Enviando…" : "Enviar obra"}
           </button>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#999", marginTop: 16, textAlign: "center" }}>
+            ¿Tienes dudas con la subida? Escríbenos a{" "}
+            <a href="mailto:hello@igniainstitution.com" style={{ color: "#999", textDecoration: "underline" }}>
+              hello@igniainstitution.com
+            </a>
+          </p>
         </form>
         )}
       </section>
