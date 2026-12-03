@@ -5,7 +5,8 @@ import obra7 from "@/assets/obra-7.jpg";
 
 export type EditorialBlock =
   | { type: "h2"; text: string }
-  | { type: "p"; text: string };
+  | { type: "p"; text: string }
+  | { type: "link"; label: string; to: string };
 
 export interface EditorialArticle {
   slug: string;
@@ -64,6 +65,8 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         { type: "h2", text: "La pátina como decisión autoral" },
         { type: "p", text: "Si la forma define la silueta de una escultura, la pátina define su piel. El óxido controlado, las sales aplicadas en caliente o las ceras coloreadas son herramientas que cada artista combina de manera personal." },
         { type: "p", text: "La crítica especializada, en publicaciones como The Art Newspaper o Artforum, suele insistir en este punto: no hay dos bronces idénticos, ni siquiera dentro de la misma edición. La pátina introduce siempre un margen de unicidad." },
+        { type: "p", text: "Premeditation, de Eric VANEL, muestra bien esa decisión autoral: una pátina trabajada pieza a pieza, inseparable de la figura que recubre." },
+        { type: "link", label: "Ver la obra →", to: "/obra/db-f64b1902-a59d-45b2-bf5a-4930921e0eee" },
 
         { type: "h2", text: "Un material para el tiempo largo" },
         { type: "p", text: "El bronce, por su propia naturaleza, se mide en décadas. Una pieza bien cuidada llega sin esfuerzo al siglo de vida y muchas superan ese umbral sin pérdidas significativas." },
@@ -101,6 +104,8 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         { type: "h2", text: "Patina as an authorial decision" },
         { type: "p", text: "If form defines the silhouette of a sculpture, patina defines its skin. Controlled oxidation, salts applied hot or coloured waxes are tools each artist combines in a personal way." },
         { type: "p", text: "Specialised criticism, in publications like The Art Newspaper or Artforum, tends to insist on this point: no two bronzes are identical, not even within the same edition. Patina always introduces a margin of uniqueness." },
+        { type: "p", text: "Premeditation, by Eric VANEL, shows that authorial decision well: a patina worked piece by piece, inseparable from the figure it covers." },
+        { type: "link", label: "View the work →", to: "/obra/db-f64b1902-a59d-45b2-bf5a-4930921e0eee" },
 
         { type: "h2", text: "A material for the long term" },
         { type: "p", text: "Bronze, by its very nature, is measured in decades. A well-cared-for piece reaches a century of life without effort, and many surpass that threshold without significant loss." },
@@ -315,6 +320,8 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         { type: "p", text: "Una pieza única tiene un valor distinto al de una edición numerada. Ambas son legítimas, pero exigen documentación específica: certificado del artista, número de ejemplar y registro del taller donde se fundió." },
         { type: "p", text: "En las ediciones, conviene atender al tamaño total. Una edición de tres o cinco ejemplares suele considerarse corta; a partir de doce, el mercado comienza a tratarla como producción seriada. Las casas de subastas como Christie's o Sotheby's publican esta información en sus catálogos." },
         { type: "p", text: "También importa saber si existen pruebas de artista (AP) y cuántas. En general, una proporción razonable es no más del 20% sobre el total de la edición." },
+        { type: "p", text: "Avatar, de Maudie Brady, es un ejemplo real disponible hoy: pieza única en bronce, con certificado y procedencia documentada desde el primer día." },
+        { type: "link", label: "Ver la obra →", to: "/obra/db-c330dc05-62ca-4a3e-8138-b9d88dd5433e" },
 
         { type: "h2", text: "Cómo se forma el precio" },
         { type: "p", text: "El precio de una escultura combina varios factores. Pesa la trayectoria del artista, su presencia en colecciones institucionales, su representación por galerías reconocidas y su historial de subastas." },
@@ -359,6 +366,8 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         { type: "p", text: "A unique piece has a different value from a numbered edition. Both are legitimate, but each requires specific documentation: artist's certificate, edition number and a record of the foundry that cast it." },
         { type: "p", text: "For editions, total size matters. An edition of three or five is usually considered short; from twelve upwards, the market starts to treat it as serial production. Auction houses such as Christie's or Sotheby's publish this information in their catalogues." },
         { type: "p", text: "It is also important to know whether artist's proofs (AP) exist and how many. As a general rule, a reasonable ratio is no more than 20% on top of the total edition." },
+        { type: "p", text: "Avatar, by Maudie Brady, is a real example available today: a unique bronze piece, with a certificate and documented provenance from day one." },
+        { type: "link", label: "View the work →", to: "/obra/db-c330dc05-62ca-4a3e-8138-b9d88dd5433e" },
 
         { type: "h2", text: "How price is formed" },
         { type: "p", text: "The price of a sculpture combines several factors. It carries the weight of the artist's career, their presence in institutional collections, representation by recognised galleries and auction history." },

@@ -131,6 +131,10 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
         { type: "p", text: "El paso del dedo (siempre con guantes) debería sentir una superficie sellada, no pegajosa. Una pieza recién patinada y mal protegida puede transferir residuos." },
         { type: "p", text: "Las zonas de relieve más expuestas, como aristas y bordes, suelen mostrar un ligero desgaste planificado. Es lo que los talleres llaman «realces»: un recurso que aporta profundidad." },
 
+        { type: "h2", text: "Un ejemplo real" },
+        { type: "p", text: "Les Fleurs du Mal, de Eric VANEL, es un buen punto de partida para entrenar el ojo: su pátina recorre desde el verdín brillante hasta el negro profundo sobre la misma pieza, exactamente el rango de tonos descrito arriba." },
+        { type: "link", label: "Ver la obra →", to: "/obra/db-086fb0ec-c691-4c8d-92c3-f56545caa0b5" },
+
         { type: "h2", text: "Conservación básica" },
         { type: "p", text: "El bronce no necesita mantenimiento agresivo. Un paño de algodón seco y, ocasionalmente, una cera microcristalina son suficientes para una pieza de interior." },
         { type: "p", text: "Los manuales abiertos del Getty Conservation Institute, accesibles en línea, son una buena referencia para el coleccionista privado que quiera profundizar en cuidados específicos." },
@@ -167,6 +171,10 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
         { type: "p", text: "A well-executed patina has modulated, not flat, tones. Under oblique light small variations appear that indicate attentive, manual work." },
         { type: "p", text: "Running a (gloved) finger across the surface should feel sealed, not sticky. A freshly patinated piece that is poorly protected can transfer residue." },
         { type: "p", text: "The most exposed relief areas, like ridges and edges, usually show a slight planned wear. Workshops call them «highlights»: a resource that adds depth." },
+
+        { type: "h2", text: "A real example" },
+        { type: "p", text: "Les Fleurs du Mal, by Eric VANEL, is a good piece to train the eye on: its patina runs from bright verdigris to deep black within the same work, exactly the range of tones described above." },
+        { type: "link", label: "View the work →", to: "/obra/db-086fb0ec-c691-4c8d-92c3-f56545caa0b5" },
 
         { type: "h2", text: "Basic conservation" },
         { type: "p", text: "Bronze does not require aggressive maintenance. A dry cotton cloth and, occasionally, a microcrystalline wax are enough for an indoor piece." },
@@ -292,6 +300,8 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
         { type: "h2", text: "Qué es una pieza única" },
         { type: "p", text: "Una pieza única es aquella de la que sólo existe un ejemplar. El artista no contempla repeticiones y cualquier reproducción posterior se considera distinta de la original." },
         { type: "p", text: "Casas de subastas como Christie's o Sotheby's distinguen claramente este formato en sus catálogos, donde aparece como «unique» o «pièce unique»." },
+        { type: "p", text: "Forsaken Son, de Maudie Brady, es un ejemplo real de pieza única: un solo ejemplar en bronce, sin tirada posterior." },
+        { type: "link", label: "Ver la obra →", to: "/obra/db-ca81d9a7-eac1-449d-9ae5-e778ae0ab0b4" },
 
         { type: "h2", text: "Qué es una edición limitada" },
         { type: "p", text: "Una edición limitada es un grupo cerrado y numerado de ejemplares producidos a partir del mismo molde o modelo. La numeración (por ejemplo, 2/8) indica posición sobre el total." },
@@ -327,6 +337,8 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
         { type: "h2", text: "What a unique piece is" },
         { type: "p", text: "A unique piece is one of which only a single example exists. The artist does not plan repetitions and any later reproduction is considered different from the original." },
         { type: "p", text: "Auction houses such as Christie's or Sotheby's clearly distinguish this format in their catalogues, where it appears as «unique» or «pièce unique»." },
+        { type: "p", text: "Forsaken Son, by Maudie Brady, is a real example of a unique piece: a single bronze cast, with no later run." },
+        { type: "link", label: "View the work →", to: "/obra/db-ca81d9a7-eac1-449d-9ae5-e778ae0ab0b4" },
 
         { type: "h2", text: "What a limited edition is" },
         { type: "p", text: "A limited edition is a closed, numbered group of examples produced from the same mould or model. The numbering (for example, 2/8) indicates the position within the total." },
