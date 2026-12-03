@@ -123,8 +123,8 @@ export const Coleccion = ({ showHeader = false, limit }: ColeccionProps) => {
 
   const totalCount = allWorks.length;
 
-  const FEATURED_TITLE = "Les Fleurs du Mal";
-  const FEATURED_SLUG = "arco";
+  const FEATURED_TITLE = "Forsaken Son";
+  const FEATURED_SLUG = "db-ca81d9a7-eac1-449d-9ae5-e778ae0ab0b4";
   const featured = filtered.find(w => w.title === FEATURED_TITLE) ?? filtered.find(w => w.slug === FEATURED_SLUG) ?? filtered[0];
   // On the home teaser, cap the total shown (featured + grid) at `limit`;
   // the full /coleccion page passes no limit and shows everything.
