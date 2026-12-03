@@ -622,7 +622,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                       <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center font-body text-[13px] text-ink">{initials}</div>
                     )}
                     <div>
-                      <div className="font-display font-semibold text-[28px] text-ink leading-tight">{o.artist}</div>
+                      <div className="font-display font-medium text-[28px] text-ink leading-tight">{o.artist}</div>
                       {location && <div className="font-body text-[13px] text-gray">{location}</div>}
                     </div>
                   </Link>
