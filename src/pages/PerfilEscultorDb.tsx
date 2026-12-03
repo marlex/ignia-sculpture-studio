@@ -11,6 +11,7 @@ import { StickyIndex } from "@/components/ignia/sculptor-profile/StickyIndex";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
 import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
 import { localizeDescription } from "@/lib/localizeDescription";
+import { ArtistAvatar } from "@/components/ignia/sculptor-profile/ArtistAvatar";
 
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then((m) => ({ default: m.GlbViewer })));
 
@@ -243,6 +244,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
         <div className="max-w-[1280px] mx-auto">
           <h2 className="font-display font-medium text-[clamp(28px,3.4vw,40px)] max-md:text-[30px] tracking-[-0.02em] text-ink mb-12">{t.about}</h2>
           <div className="max-w-[720px] mx-auto text-center">
+            <ArtistAvatar src={profile.avatar_url} name={name} />
             {profile.bio && (
               <div className="font-body text-[16px] font-normal text-gray leading-relaxed space-y-4 mb-10 text-left">
                 {profile.bio.split(/\n\s*\n/).map(clean).filter(Boolean).map((para, i) => (
