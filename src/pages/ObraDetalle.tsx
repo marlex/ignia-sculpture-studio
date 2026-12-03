@@ -8,7 +8,8 @@ const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then(m => ({
 import { useLang } from "@/i18n/LanguageContext";
 import { getWorkBySlug, WORKS } from "@/data/igniaWorks";
 import { fetchDbWorkBySlug, type DbWork } from "@/lib/dbArtworks";
-import { ChevronLeft, ChevronRight, MessageCircle, Link2, Mail, ChevronDown, Info, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle, Link2, Mail, ChevronDown, Info, X } from "lucide-react";
+import { ExpandButton } from "@/components/ignia/ExpandButton";
 import { BIOS } from "@/pages/PerfilEscultor";
 import { artistSlug } from "@/lib/artistSlug";
 import { supabase } from "@/integrations/supabase/client";
@@ -259,14 +260,7 @@ const ObraDetalle = () => {
                       style={{ opacity: i === idx ? 1 : 0 }}
                     />
                   ))}
-                  <button
-                    type="button"
-                    onClick={() => setLightbox({ src: photos[idx], alt: `${o.title}, ${idx + 1}` })}
-                    aria-label="Expand image"
-                    className="absolute top-3 right-3 z-20 w-10 h-10 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
-                  >
-                    <Maximize2 className="w-4 h-4" />
-                  </button>
+                  <ExpandButton onClick={() => setLightbox({ src: photos[idx], alt: `${o.title}, ${idx + 1}` })} />
                   {hasGallery && (
                     <>
                       <button

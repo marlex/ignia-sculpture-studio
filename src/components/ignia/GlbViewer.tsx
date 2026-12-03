@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Maximize2, X } from "lucide-react";
+import { X } from "lucide-react";
 import "@google/model-viewer/dist/model-viewer.min.js";
+import { ExpandButton } from "@/components/ignia/ExpandButton";
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
@@ -135,14 +136,7 @@ export function GlbViewer({
             <X className="w-6 h-6" />
           </button>
         ) : enableFullscreen && (
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); setFs(true); }}
-            aria-label="Ampliar 3D"
-            className="absolute top-3 right-3 z-20 w-10 h-10 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
-          >
-            <Maximize2 className="w-4 h-4" />
-          </button>
+          <ExpandButton label="Ampliar 3D" onClick={(e) => { e.stopPropagation(); setFs(true); }} />
         )}
       </div>
 

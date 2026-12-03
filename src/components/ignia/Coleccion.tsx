@@ -6,6 +6,7 @@ import { getCatalogueWorks, type LocalizedWork } from "@/data/igniaWorks";
 import { fetchApprovedDbWorks, type DbWork } from "@/lib/dbArtworks";
 import { artistSlug } from "@/lib/artistSlug";
 import { Maximize2, X, Search } from "lucide-react";
+import { ExpandButton } from "@/components/ignia/ExpandButton";
 import {
   Sheet,
   SheetContent,
@@ -603,13 +604,3 @@ className="inline-flex items-center gap-1.5 font-body text-[12px] font-normal tr
   );
 };
 
-const ExpandButton = ({ onClick }: { onClick: (e: React.MouseEvent) => void }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label="Expand image"
-    className="absolute top-3 right-3 z-20 w-10 h-10 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
-  >
-    <Maximize2 className="w-4 h-4" />
-  </button>
-);

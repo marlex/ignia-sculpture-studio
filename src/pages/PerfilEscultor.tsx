@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Maximize2, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Header } from "@/components/ignia/Header";
 import { Footer } from "@/components/ignia/Footer";
 import NotFound from "@/pages/NotFound";
@@ -16,6 +16,7 @@ import { getWorksForArtist } from "@/lib/artistMaterials";
 import { Seo } from "@/components/Seo";
 import { StickyIndex } from "@/components/ignia/sculptor-profile/StickyIndex";
 import { ScaleDrawing } from "@/components/ignia/sculptor-profile/ScaleDrawing";
+import { ExpandButton } from "@/components/ignia/ExpandButton";
 
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then((m) => ({ default: m.GlbViewer })));
 
@@ -634,13 +635,3 @@ const WorkEntry = ({ work, lang, t, wide, onExpand }: WorkEntryProps) => {
   );
 };
 
-const ExpandButton = ({ onClick }: { onClick: (e: React.MouseEvent) => void }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label="Expand image"
-    className="absolute top-3 right-3 z-20 w-10 h-10 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
-  >
-    <Maximize2 className="w-4 h-4" />
-  </button>
-);

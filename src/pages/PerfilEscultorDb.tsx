@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Maximize2, X, ArrowUpRight } from "lucide-react";
+import { X, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/ignia/Header";
 import { Footer } from "@/components/ignia/Footer";
 import NotFound from "@/pages/NotFound";
@@ -8,6 +8,7 @@ import { useLang } from "@/i18n/LanguageContext";
 import { Seo } from "@/components/Seo";
 import { fetchDbArtistBySlug, type DbArtistProfile, type DbWork } from "@/lib/dbArtworks";
 import { StickyIndex } from "@/components/ignia/sculptor-profile/StickyIndex";
+import { ExpandButton } from "@/components/ignia/ExpandButton";
 
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then((m) => ({ default: m.GlbViewer })));
 
@@ -60,7 +61,6 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
         enquireEmailPlaceholder: "Tu email", enquireEmailError: "Escribe un email válido para que podamos responderte.",
         closingQuestion: "¿Eres escultor?", closingCta: "Muestra tu obra en Ignia",
         noWorks: "Sin obras publicadas todavía.", viewWork: "Ver obra",
-        dimsUnset: "Dimensiones no registradas todavía.",
       }
     : {
         works: "Works", round: "In the round", about: "About", enquire: "Enquire",
@@ -71,7 +71,6 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
         enquireEmailPlaceholder: "Your email", enquireEmailError: "Enter a valid email so we can reply to you.",
         closingQuestion: "Are you a sculptor?", closingCta: "Show your work at Ignia",
         noWorks: "No works published yet.", viewWork: "View work",
-        dimsUnset: "Dimensions not recorded yet.",
       };
 
   return (
@@ -183,7 +182,6 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
                     {excerpt(roundWork.description, 220)}
                   </p>
                 )}
-                <p className="font-body text-[13px] text-muted-line mb-8">{t.dimsUnset}</p>
                 <Link to={`/obra/${roundWork.slug}`} className="link-arrow font-body text-[13px]">{t.viewWork}</Link>
               </div>
             </div>
@@ -301,12 +299,6 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
     </main>
   );
 }
-
-const ExpandButton = ({ onClick }: { onClick: (e: React.MouseEvent) => void }) => (
-  <button type="button" onClick={onClick} aria-label="Expand image" className="absolute top-3 right-3 z-20 w-10 h-10 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity">
-    <Maximize2 className="w-4 h-4" />
-  </button>
-);
 
 function EnquireSection({ name, firstName, slug, openerImage, t }: {
   name: string; firstName: string; slug: string; openerImage?: string;
