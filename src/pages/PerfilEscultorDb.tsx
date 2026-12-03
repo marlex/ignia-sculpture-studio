@@ -41,7 +41,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
 
   // Same override as the home/Esculturas catalogue: a specific piece can
   // be chosen as the artist's lead image instead of just the newest one.
-  const FEATURED_TITLES: Record<string, string> = { "eric-vanel": "Les Fleurs du Mal" };
+  const FEATURED_TITLES: Record<string, string> = { "eric-vanel": "Les Fleurs du Mal", "maudie-brady": "Forsaken Son" };
   const works = state?.works ?? [];
   const roundWork = works.find((w) => w.glbUrl) ?? works[0];
 
