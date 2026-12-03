@@ -547,7 +547,7 @@ className="inline-flex items-center gap-1.5 font-body text-[12px] font-normal tr
         <div className="fixed inset-0 z-[200] bg-black/95 flex flex-col">
           <header className="flex items-center justify-between px-6 md:px-10 h-14 border-b border-white/10 text-white">
             <div className="flex items-baseline gap-3">
-              <span className="font-display font-semibold text-[16px]">{open.title}</span>
+              <span className="font-display font-medium text-[16px]">{open.title}</span>
               <span className="font-body text-[12px] uppercase tracking-[0.14em] text-white/55">{open.artist} · {open.material}</span>
             </div>
             <button onClick={() => setOpen3d(null)} aria-label={t.close} className="text-white/80 hover:opacity-65 transition-opacity w-11 h-11 flex items-center justify-center">
@@ -569,7 +569,7 @@ className="inline-flex items-center gap-1.5 font-body text-[12px] font-normal tr
         <div className="fixed inset-0 z-[200] bg-black/95 flex flex-col">
           <header className="flex items-center justify-between px-6 md:px-10 h-14 border-b border-white/10 text-white">
             <div className="flex items-baseline gap-3">
-              <span className="font-display font-semibold text-[16px]">{featured.title}</span>
+              <span className="font-display font-medium text-[16px]">{featured.title}</span>
               <span className="font-body text-[12px] uppercase tracking-[0.14em] text-white/55">{featured.artist} · {featured.material}</span>
             </div>
             <button onClick={() => setOpenFeatured3d(false)} aria-label={t.close} className="text-white/80 hover:opacity-65 transition-opacity w-11 h-11 flex items-center justify-center">

@@ -212,7 +212,7 @@ export default function ColeccionistaPublico() {
             <div className="grid grid-cols-3 gap-6 border-t border-border pt-6 mb-10">
               {c.highlights.map((h) => (
                 <div key={h.label}>
-                  <div className="font-display font-semibold text-[24px] text-ink leading-none mb-2">{h.value}</div>
+                  <div className="font-display font-medium text-[24px] text-ink leading-none mb-2">{h.value}</div>
                   <div className="font-body text-[11px] uppercase tracking-[0.16em] text-muted-line">{h.label}</div>
                 </div>
               ))}

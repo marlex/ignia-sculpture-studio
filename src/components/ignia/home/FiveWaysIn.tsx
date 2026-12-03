@@ -124,7 +124,7 @@ export const FiveWaysIn = () => {
       <div className="max-w-[1180px] mx-auto">
         <header className="text-center mb-10 md:mb-12">
           <p className="eyebrow mb-4">{t.eyebrow}</p>
-          <h2 className="font-display font-semibold text-[clamp(28px,3.4vw,40px)] max-md:text-[30px] tracking-[-0.02em] text-ink mb-4">
+          <h2 className="font-display font-medium text-[clamp(28px,3.4vw,40px)] max-md:text-[30px] tracking-[-0.02em] text-ink mb-4">
             {t.title}
           </h2>
           <p className="font-body text-[16px] font-normal text-gray max-w-[680px] mx-auto leading-[1.7]">

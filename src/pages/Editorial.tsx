@@ -32,7 +32,7 @@ const EditorialPage = () => {
                     <img src={a.img} alt={c.titulo} loading="lazy" className="w-full h-full object-cover transition-transform duration-[700ms] group-hover:scale-[1.03]" />
                   </div>
                   <div className="font-body text-[14px] font-normal text-muted-line uppercase tracking-[0.14em] mb-2">{c.seccion}</div>
-                  <h2 className="font-display font-semibold text-[clamp(22px,2.6vw,32px)] max-md:text-[25px] tracking-[-0.02em] text-ink mb-2 leading-tight">{c.titulo}</h2>
+                  <h2 className="font-display font-medium text-[clamp(22px,2.6vw,32px)] max-md:text-[25px] tracking-[-0.02em] text-ink mb-2 leading-tight">{c.titulo}</h2>
                   <p className="font-body text-[16px] font-normal text-gray mb-3 leading-snug">{c.extracto}</p>
                   <div className="font-body text-[16px] font-normal text-gray">{t.by} {a.autor}</div>
                 </Link>

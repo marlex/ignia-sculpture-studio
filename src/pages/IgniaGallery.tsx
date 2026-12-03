@@ -291,7 +291,7 @@ const AboutPage = () => {
       <section className="bg-white px-6 md:px-12 py-20">
         <div className="max-w-[860px] mx-auto">
           <div className="eyebrow mb-4">{t.behindEy}</div>
-          <h2 className="font-display font-semibold text-[clamp(28px,3.4vw,44px)] tracking-[-0.02em] text-ink leading-[1.1] mb-6">{t.behindH}</h2>
+          <h2 className="font-display font-medium text-[clamp(28px,3.4vw,44px)] tracking-[-0.02em] text-ink leading-[1.1] mb-6">{t.behindH}</h2>
           <p className="font-body text-[17px] font-normal text-gray leading-relaxed">{t.behindP}</p>
         </div>
       </section>
@@ -300,7 +300,7 @@ const AboutPage = () => {
       <section className="px-6 md:px-12 py-24 md:py-32" style={{ backgroundColor: "#F5F5F5" }}>
         <div className="max-w-[900px] mx-auto text-center">
           <div className="eyebrow mb-4">{t.offerEy}</div>
-          <h2 className="font-display font-semibold text-[clamp(32px,4vw,54px)] tracking-[-0.02em] leading-[1.08] text-ink mb-14 md:mb-20">
+          <h2 className="font-display font-medium text-[clamp(32px,4vw,54px)] tracking-[-0.02em] leading-[1.08] text-ink mb-14 md:mb-20">
             {t.offerH}
           </h2>
           <div className="max-w-[760px] mx-auto text-left">
@@ -360,7 +360,7 @@ const AboutPage = () => {
                 className="ab-card block border border-border bg-white p-7 hover:bg-[#121212] hover:text-white transition-colors group"
                 style={{ transitionDelay: `${i * 90}ms`, borderRadius: 0 }}
               >
-                <h3 className="font-display font-semibold text-[22px] mb-2">{a.t}</h3>
+                <h3 className="font-display font-medium text-[22px] mb-2">{a.t}</h3>
                 <p className="font-body text-[15px] font-normal text-gray group-hover:text-white/70">{a.s}</p>
               </Link>
             ))}
