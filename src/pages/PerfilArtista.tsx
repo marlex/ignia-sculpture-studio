@@ -39,6 +39,9 @@ export default function PerfilArtista() {
   const [origin, setOrigin] = useState("");
   const [technique, setTechnique] = useState("");
   const [bio, setBio] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -50,6 +53,8 @@ export default function PerfilArtista() {
         fOrigin: "Origen (ciudad, país)",
         fTechnique: "Técnica o materiales principales",
         fBio: "Biografía corta",
+        fAvatar: "Foto de perfil (opcional)",
+        avatarHint: "Se usa en tu perfil público y en el listado de escultores.",
         submit: "Guardar y continuar",
         sending: "Guardando…",
         savedTitle: "Perfil guardado.",
@@ -63,6 +68,8 @@ export default function PerfilArtista() {
         fOrigin: "Origin (city, country)",
         fTechnique: "Main technique or materials",
         fBio: "Short biography",
+        fAvatar: "Profile photo (optional)",
+        avatarHint: "Used on your public profile and the sculptors list.",
         submit: "Save and continue",
         sending: "Saving…",
         savedTitle: "Profile saved.",
@@ -84,7 +91,15 @@ export default function PerfilArtista() {
     setOrigin(profile.origin ?? "");
     setTechnique(profile.technique ?? "");
     setBio(profile.bio ?? "");
+    setAvatarUrl(profile.avatar_url ?? null);
   }, [authLoading, user, profile, navigate]);
+
+  useEffect(() => {
+    if (!avatarFile) return;
+    const url = URL.createObjectURL(avatarFile);
+    setAvatarPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [avatarFile]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -92,9 +107,16 @@ export default function PerfilArtista() {
     setError(null);
     setLoading(true);
     try {
+      let nextAvatarUrl = avatarUrl;
+      if (avatarFile) {
+        const path = `${user.id}/${crypto.randomUUID()}-${avatarFile.name}`;
+        const { error: uploadErr } = await supabase.storage.from("artist-avatars").upload(path, avatarFile);
+        if (uploadErr) throw uploadErr;
+        nextAvatarUrl = supabase.storage.from("artist-avatars").getPublicUrl(path).data.publicUrl;
+      }
       const { error: updErr } = await supabase
         .from("profiles")
-        .update({ origin, technique, bio })
+        .update({ origin, technique, bio, avatar_url: nextAvatarUrl })
         .eq("id", user.id);
       if (updErr) throw updErr;
       await refreshProfile();
@@ -162,6 +184,30 @@ export default function PerfilArtista() {
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
+              <div style={{ marginBottom: 28 }}>
+                <label style={labelStyle} htmlFor="avatar">{t.fAvatar}</label>
+                <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                  {(avatarPreview || avatarUrl) && (
+                    <img
+                      src={avatarPreview || avatarUrl || undefined}
+                      alt=""
+                      style={{ width: 64, height: 64, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
+                    />
+                  )}
+                  <div>
+                    <input
+                      id="avatar"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
+                      style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 14 }}
+                    />
+                    <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#666", marginTop: 8 }}>
+                      {t.avatarHint}
+                    </p>
+                  </div>
+                </div>
+              </div>
               <div style={{ marginBottom: 28 }}>
                 <label style={labelStyle} htmlFor="origin">{t.fOrigin}</label>
                 <input id="origin" required value={origin} onChange={(e) => setOrigin(e.target.value)} style={inputStyle} />

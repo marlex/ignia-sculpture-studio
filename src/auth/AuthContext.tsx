@@ -13,6 +13,7 @@ type Profile = {
   instagram: string | null;
   website: string | null;
   portfolio_url: string | null;
+  avatar_url: string | null;
   lang: Lang;
 } | null;
 
@@ -47,7 +48,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
     const { data } = await supabase
       .from("profiles")
-      .select("name, role, founding_artist, origin, technique, bio, instagram, website, portfolio_url, lang")
+      .select("name, role, founding_artist, origin, technique, bio, instagram, website, portfolio_url, avatar_url, lang")
       .eq("id", userId)
       .maybeSingle();
     setProfile(data ?? null);

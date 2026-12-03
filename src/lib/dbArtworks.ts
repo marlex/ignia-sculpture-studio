@@ -33,6 +33,7 @@ export type DbArtistProfile = {
   instagram: string | null;
   website: string | null;
   portfolio_url: string | null;
+  avatar_url: string | null;
 };
 
 // toLocaleString depends on the runtime having full ICU locale data,
@@ -101,7 +102,7 @@ async function fetchApprovedWithProfiles(): Promise<{ artworks: RawArtwork[]; pr
   const artistIds = Array.from(new Set(list.map((a) => a.artist_id)));
   const { data: profs } = await supabase
     .from("public_artist_profiles")
-    .select("id, name, origin, technique, bio, instagram, website, portfolio_url")
+    .select("id, name, origin, technique, bio, instagram, website, portfolio_url, avatar_url")
     .in("id", artistIds);
   const map: Record<string, DbArtistProfile> = {};
   (profs as DbArtistProfile[] || []).forEach((p) => { map[p.id] = p; });
@@ -125,7 +126,7 @@ export async function fetchDbWorkBySlug(slug: string, lang: Lang): Promise<DbWor
   if (!a) return undefined;
   const { data: prof } = await supabase
     .from("public_artist_profiles")
-    .select("id, name, origin, technique, bio, instagram, website, portfolio_url")
+    .select("id, name, origin, technique, bio, instagram, website, portfolio_url, avatar_url")
     .eq("id", (a as RawArtwork).artist_id)
     .maybeSingle();
   return toDbWork(a as RawArtwork, (prof as DbArtistProfile) || undefined, lang);
@@ -151,7 +152,7 @@ export async function fetchDbSculptorRoster(): Promise<DbRosterEntry[]> {
         nombre: p.name as string,
         technique: p.technique || "",
         location: p.origin || "",
-        thumbnail: work.image_url as string,
+        thumbnail: p.avatar_url || (work.image_url as string),
       };
     })
     .filter((e): e is DbRosterEntry => e !== null);
