@@ -196,7 +196,7 @@ export default function ColeccionistaPublico() {
       </section>
 
       <section className="px-6 md:px-12 pb-16 max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-[55%_45%] gap-10 md:gap-16 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[11fr_9fr] gap-10 md:gap-16 items-start">
           <div className="aspect-[4/5] overflow-hidden bg-secondary">
             <img src={c.foto} alt={c.nombre} loading="eager" className="w-full h-full object-cover object-[center_25%]" />
           </div>

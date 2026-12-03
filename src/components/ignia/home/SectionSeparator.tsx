@@ -29,7 +29,7 @@ export const SectionSeparator = ({ title, subtitle, cta, href }: SectionSeparato
   return (
     <section
       style={{
-        background: "#0a0a0a",
+        background: "#161616",
         padding: "180px 40px",
         display: "flex",
         flexDirection: "column",

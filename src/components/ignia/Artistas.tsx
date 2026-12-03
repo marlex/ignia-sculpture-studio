@@ -105,14 +105,14 @@ export const Artistas = ({ showHeader = false }: ArtistasProps) => {
           </div>
         )}
 
-        <article className="grid grid-cols-1 md:grid-cols-[65%_35%] gap-8 md:gap-14 items-center mb-16">
+        <article className="grid grid-cols-1 md:grid-cols-[13fr_7fr] gap-8 md:gap-14 items-center mb-16">
           <Link to={`/perfil/escultor/${slugify(featured.nombre)}`} aria-label={featured.nombre} className="block aspect-square md:aspect-[16/9] overflow-hidden bg-secondary group">
             <img src={featured.foto} alt={featured.nombre} loading="lazy" width={1600} height={900} className="w-full h-full object-cover object-center" />
           </Link>
           <div>
             <Link to={`/perfil/escultor/${slugify(featured.nombre)}`} className="block group">
               <h3 className="font-display text-[28px] max-md:text-[25px] font-medium text-ink mb-4 leading-tight">{featured.nombre}</h3>
-              <h4 className="font-display font-semibold text-[28px] tracking-[-0.02em] text-ink mb-5 leading-[1.15] group-hover:opacity-70 transition-opacity">
+              <h4 className="font-display font-medium text-[28px] tracking-[-0.02em] text-ink mb-5 leading-[1.15] group-hover:opacity-70 transition-opacity">
                 {featured.titular}
               </h4>
               <p className="font-body text-[16px] font-normal text-gray leading-relaxed mb-6">{featured.extracto}</p>
@@ -127,7 +127,7 @@ export const Artistas = ({ showHeader = false }: ArtistasProps) => {
         <div className="border-t border-border pt-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {secundarios.map((a) => (
-              <article key={a.nombre} className="group grid grid-cols-1 md:grid-cols-[40%_60%] gap-5 items-start">
+              <article key={a.nombre} className="group grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-5 items-start">
                 <Link to={`/perfil/escultor/${slugify(a.nombre)}`} aria-label={a.nombre} className="block aspect-square overflow-hidden bg-secondary">
                   <img src={a.foto} alt={a.nombre} loading="lazy" width={800} height={800} className="w-full h-full object-cover object-center transition-transform duration-[700ms] group-hover:scale-[1.03]" />
                 </Link>
