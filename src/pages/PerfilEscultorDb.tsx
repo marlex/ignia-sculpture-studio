@@ -11,7 +11,6 @@ import { StickyIndex } from "@/components/ignia/sculptor-profile/StickyIndex";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
 import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
 import { localizeDescription } from "@/lib/localizeDescription";
-import { ArtistAvatar } from "@/components/ignia/sculptor-profile/ArtistAvatar";
 
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then((m) => ({ default: m.GlbViewer })));
 
@@ -219,7 +218,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
                 return (
                   <article key={w.id} className={isWide ? "md:col-span-2" : ""}>
                     <Link to={`/obra/${w.slug}`} className={`relative block overflow-hidden bg-secondary mb-5 ${isWide ? "aspect-[4/5] md:aspect-[21/9]" : "aspect-[4/5]"}`}>
-                      <AdaptiveImage src={w.image} alt={w.title} />
+                      <img src={w.image} alt={w.title} loading="lazy" className="w-full h-full object-cover object-top" />
                       <ExpandButton onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLightbox({ src: w.image, alt: w.title }); }} />
                     </Link>
                     <div>
@@ -243,45 +242,58 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
       <section id="about" className="px-6 md:px-12 py-20 md:py-28 bg-surface">
         <div className="max-w-[1280px] mx-auto">
           <h2 className="font-display font-medium text-[clamp(28px,3.4vw,40px)] max-md:text-[30px] tracking-[-0.02em] text-ink mb-12">{t.about}</h2>
-          <div className="max-w-[720px] mx-auto text-center">
-            <ArtistAvatar src={profile.avatar_url} name={name} />
-            {profile.bio && (
-              <div className="font-body text-[16px] font-normal text-gray leading-relaxed space-y-4 mb-10 text-left">
-                {profile.bio.split(/\n\s*\n/).map(clean).filter(Boolean).map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16">
+            <div className="relative aspect-[4/5] overflow-hidden bg-secondary flex items-center justify-center">
+              {profile.avatar_url ? (
+                <>
+                  <img src={profile.avatar_url} alt={name} loading="lazy" className="w-full h-full object-cover object-top" />
+                  <ExpandButton onClick={() => setLightbox({ src: profile.avatar_url!, alt: name })} />
+                </>
+              ) : (
+                <span className="font-display font-medium text-ink/20 text-[72px]">
+                  {name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
+                </span>
+              )}
+            </div>
+            <div>
+              {profile.bio && (
+                <div className="font-body text-[16px] font-normal text-gray leading-relaxed space-y-4 mb-10">
+                  {profile.bio.split(/\n\s*\n/).map(clean).filter(Boolean).map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              )}
+              <dl className="space-y-3 font-body text-[14px] font-normal">
+                {profile.origin && (
+                  <div className="flex gap-3">
+                    <dt className="text-muted-line uppercase tracking-[0.14em] text-[12px] w-32 shrink-0 pt-0.5">{t.livesIn}</dt>
+                    <dd className="text-ink">{profile.origin}</dd>
+                  </div>
+                )}
+                {profile.technique && (
+                  <div className="flex gap-3">
+                    <dt className="text-muted-line uppercase tracking-[0.14em] text-[12px] w-32 shrink-0 pt-0.5">{t.materials}</dt>
+                    <dd className="text-ink">{profile.technique}</dd>
+                  </div>
+                )}
+              </dl>
+              <div className="flex flex-wrap gap-6 mt-8">
+                {profile.instagram && (
+                  <a href={profile.instagram} target="_blank" rel="noreferrer" className="link-arrow inline-flex items-center gap-1">
+                    Instagram <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+                {profile.website && (
+                  <a href={profile.website} target="_blank" rel="noreferrer" className="link-arrow inline-flex items-center gap-1">
+                    {lang === "es" ? "Sitio web" : "Website"} <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
+                {profile.portfolio_url && (
+                  <a href={profile.portfolio_url} target="_blank" rel="noreferrer" className="link-arrow inline-flex items-center gap-1">
+                    Portfolio <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                )}
               </div>
-            )}
-            <dl className="space-y-3 font-body text-[14px] font-normal text-left max-w-[480px] mx-auto">
-              {profile.origin && (
-                <div className="flex gap-3">
-                  <dt className="text-muted-line uppercase tracking-[0.14em] text-[12px] w-32 shrink-0 pt-0.5">{t.livesIn}</dt>
-                  <dd className="text-ink">{profile.origin}</dd>
-                </div>
-              )}
-              {profile.technique && (
-                <div className="flex gap-3">
-                  <dt className="text-muted-line uppercase tracking-[0.14em] text-[12px] w-32 shrink-0 pt-0.5">{t.materials}</dt>
-                  <dd className="text-ink">{profile.technique}</dd>
-                </div>
-              )}
-            </dl>
-            <div className="flex flex-wrap gap-6 max-w-[480px] mx-auto mt-8">
-              {profile.instagram && (
-                <a href={profile.instagram} target="_blank" rel="noreferrer" className="link-arrow inline-flex items-center gap-1">
-                  Instagram <ArrowUpRight className="w-3 h-3" />
-                </a>
-              )}
-              {profile.website && (
-                <a href={profile.website} target="_blank" rel="noreferrer" className="link-arrow inline-flex items-center gap-1">
-                  {lang === "es" ? "Sitio web" : "Website"} <ArrowUpRight className="w-3 h-3" />
-                </a>
-              )}
-              {profile.portfolio_url && (
-                <a href={profile.portfolio_url} target="_blank" rel="noreferrer" className="link-arrow inline-flex items-center gap-1">
-                  Portfolio <ArrowUpRight className="w-3 h-3" />
-                </a>
-              )}
             </div>
           </div>
         </div>

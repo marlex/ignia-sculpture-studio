@@ -657,8 +657,8 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {others.map(w => (
                   <Link key={w.slug} to={`/obra/${w.slug}`} className="group block">
-                    <div className="relative aspect-square bg-secondary overflow-hidden mb-3">
-                      <AdaptiveImage src={w.image} alt={w.title} className="transition-transform duration-300 group-hover:scale-[1.02]" />
+                    <div className="aspect-square bg-secondary overflow-hidden mb-3">
+                      <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" />
                     </div>
                     <div className="font-body text-[14px] text-ink">{w.title}</div>
                     <div className="font-body text-[14px] text-ink">{w.price}</div>
