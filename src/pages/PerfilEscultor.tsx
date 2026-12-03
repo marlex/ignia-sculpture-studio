@@ -576,7 +576,7 @@ export default function PerfilEscultor() {
           <button
             type="button"
             onClick={() => setLightbox(null)}
-            aria-label="Close"
+            aria-label={lang === "es" ? "Cerrar" : "Close"}
             className="absolute top-4 right-4 z-10 w-12 h-12 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
           >
             <X className="w-7 h-7" />

@@ -52,7 +52,7 @@ export default function Login() {
     password: "Contraseña",
     remember: "Recuérdame",
     forgot: "¿Olvidaste tu contraseña?",
-    submit: "Login",
+    submit: "Entrar",
     sending: "Entrando…",
     noAccount: "¿No tienes cuenta?",
     create: "Crear cuenta",

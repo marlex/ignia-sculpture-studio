@@ -172,7 +172,7 @@ export const Header = ({ theme = "dark" }: { theme?: "dark" | "light" }) => {
         <div className="col-start-1 flex items-center gap-9 justify-start">
           <button
             type="button"
-            aria-label="Open menu"
+            aria-label={lang === "es" ? "Abrir menú" : "Open menu"}
             onClick={() => setMobileOpen(true)}
             className="header-hamburger"
             style={{
@@ -353,7 +353,7 @@ export const Header = ({ theme = "dark" }: { theme?: "dark" | "light" }) => {
         >
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label={lang === "es" ? "Cerrar menú" : "Close menu"}
             onClick={() => setMobileOpen(false)}
             style={{
               position: "absolute",

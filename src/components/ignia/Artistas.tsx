@@ -87,7 +87,7 @@ export const Artistas = ({ showHeader = false }: ArtistasProps) => {
         inspiration: "Referentes que nos inspiran",
         inspirationKicker: "INSPIRACIÓN",
         inspirationLead: "Maestros contemporáneos cuya obra marca el camino que IGNIA quiere recorrer: una escultura que dialoga con el espacio, la materia y la memoria.",
-        closing: "Sculptors, your work stays yours. Keep showing and selling wherever else you already do." }
+        closing: "Escultores, tu obra sigue siendo tuya. Sigue mostrándola y vendiéndola donde ya lo hacías." }
     : { label: "Sculptors", all: "View all →", view: "View artist →",
         inspiration: "References that inspire us",
         inspirationKicker: "INSPIRATION",

@@ -30,7 +30,7 @@ const COLS = {
       ],
     },
     {
-      label: "News",
+      label: "Noticias",
       links: [
         { label: "Comunidad", to: "/editorial" },
         { label: "Ignia Aprende", to: "/aprende" },

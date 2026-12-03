@@ -265,14 +265,14 @@ const ObraDetalle = () => {
                     <>
                       <button
                         onClick={prev}
-                        aria-label="Anterior"
+                        aria-label={lang === "es" ? "Anterior" : "Previous"}
                         className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 border border-border flex items-center justify-center md:opacity-0 md:group-hover:opacity-100 hover:opacity-65 transition-opacity"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
                         onClick={next}
-                        aria-label="Siguiente"
+                        aria-label={lang === "es" ? "Siguiente" : "Next"}
                         className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -336,7 +336,7 @@ const ObraDetalle = () => {
                     type="button"
                     onClick={() => setPriceInfoOpen(false)}
                     className="absolute top-3 right-4 text-gray hover:opacity-65 transition-opacity font-body text-[22px] leading-none"
-                    aria-label="Close"
+                    aria-label={lang === "es" ? "Cerrar" : "Close"}
                   >
                     ×
                   </button>
@@ -740,7 +740,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
           <button
             type="button"
             onClick={() => setLightbox(null)}
-            aria-label="Close"
+            aria-label={lang === "es" ? "Cerrar" : "Close"}
             className="absolute top-4 right-4 z-10 w-12 h-12 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity"
           >
             <X className="w-7 h-7" />

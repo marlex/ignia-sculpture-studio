@@ -39,7 +39,7 @@ const T = {
       { t: "Advisors", s: "Guíen el mercado con nosotros.", to: "/join/advisors" },
     ],
     blackH:
-      "Sculptors, welcome home. Collectors, discover more. Wherever you stand in the world of sculpture, this is where you begin.",
+      "Escultores, bienvenidos a casa. Coleccionistas, descubran más. Dondequiera que estés en el mundo de la escultura, aquí es donde empiezas.",
     join: "Únete a Ignia →",
     contactEy: "Contacto",
   },

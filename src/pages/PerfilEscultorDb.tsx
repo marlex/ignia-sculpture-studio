@@ -309,7 +309,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
 
       {lightbox && (
         <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-6" onClick={() => setLightbox(null)}>
-          <button type="button" onClick={() => setLightbox(null)} aria-label="Close" className="absolute top-4 right-4 z-10 w-12 h-12 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity">
+          <button type="button" onClick={() => setLightbox(null)} aria-label={lang === "es" ? "Cerrar" : "Close"} className="absolute top-4 right-4 z-10 w-12 h-12 bg-white/90 border border-border flex items-center justify-center hover:opacity-65 transition-opacity">
             <X className="w-7 h-7" />
           </button>
           <img src={lightbox.src} alt={lightbox.alt} className="max-w-full max-h-full object-contain" />
