@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
 import { useAuth } from "@/auth/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { AppBrand } from "@/components/ignia/AppBrand";
@@ -48,6 +49,7 @@ export default function Publicar() {
     return () => { urls.forEach((u) => URL.revokeObjectURL(u)); };
   }, [photos]);
   const [video, setVideo] = useState<File | null>(null);
+  const [show3dSteps, setShow3dSteps] = useState(false);
   const [processStory, setProcessStory] = useState("");
   const [processPhotos, setProcessPhotos] = useState<File[]>([]);
   const [tab, setTab] = useState<"detalles" | "3d" | "proceso">("detalles");
@@ -232,7 +234,7 @@ export default function Publicar() {
                 onChange={(e) => setPeso(e.target.value)}
                 style={fieldInput}
               />
-              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#666", marginTop: 8 }}>
+              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14, color: "#666", marginTop: 8 }}>
                 Lo necesitamos para calcular el envío. Si no tienes báscula, indica una estimación.
               </p>
             </Field>
@@ -242,7 +244,7 @@ export default function Publicar() {
                 const commissionRate = profile?.founding_artist ? 0.15 : 0.18;
                 const net = Number(price) * (1 - commissionRate);
                 return (
-                  <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#666", marginTop: 8 }}>
+                  <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14, color: "#666", marginTop: 8 }}>
                     El comprador pagará €{Number(price).toLocaleString("es-ES")}. Recibirás aproximadamente{" "}
                     <strong style={{ color: "#121212" }}>€{net.toLocaleString("es-ES", { maximumFractionDigits: 0 })}</strong>
                     {" "}(comisión del {Math.round(commissionRate * 100)}%{profile?.founding_artist ? " como artista fundador" : ""}).
@@ -261,7 +263,7 @@ export default function Publicar() {
               />
               {photos.length > 0 && (
                 <>
-                  <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, color: "#666", marginTop: 8, marginBottom: 12 }}>
+                  <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 14, color: "#666", marginTop: 8, marginBottom: 12 }}>
                     {photos.length} {photos.length === 1 ? "foto seleccionada" : "fotos seleccionadas"}. Puedes seguir añadiendo más y elegir cuál usar como foto principal.
                   </p>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
@@ -319,13 +321,56 @@ export default function Publicar() {
                   (opcional)
                 </span>
               </label>
-              <input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(e) => setVideo(e.target.files?.[0] ?? null)} style={fieldInput} />
-              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#999", fontSize: 13, lineHeight: 1.6, marginTop: 10 }}>
-                Graba una vuelta completa de 360° alrededor de la pieza, con movimiento lento y constante, buena luz y sin cambios bruscos de cámara. Con eso preparamos el modelo 3D y la vista en AR — puede tardar unos días en estar listo.
+              <FileDropzone
+                accept="video/mp4,video/quicktime,video/webm"
+                label={video ? video.name : "Arrastra tu vídeo aquí, o haz clic para elegirlo"}
+                hint={video ? "Haz clic para elegir otro vídeo" : "Un único vídeo, en formato MP4, MOV o WebM"}
+                onFiles={(files) => setVideo(files[0] ?? null)}
+              />
+              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666", fontSize: 14, lineHeight: 1.6, marginTop: 10 }}>
+                Graba una vuelta completa de 360° alrededor de la pieza, con movimiento lento y constante. Con eso preparamos el modelo 3D y la vista en AR — puede tardar unos días en estar listo.
               </p>
-              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#999", fontSize: 13, lineHeight: 1.6, marginTop: 10 }}>
-                Si ya tienes experiencia con apps de escaneo 3D como Polycam o Luma AI, puedes usar ese mismo vídeo ahí para generar tú mismo el archivo 3D; igualmente sube el vídeo aquí para que lo integremos.
-              </p>
+
+              <button
+                type="button"
+                onClick={() => setShow3dSteps((v) => !v)}
+                aria-expanded={show3dSteps}
+                style={{
+                  display: "flex", alignItems: "center", gap: 4,
+                  fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14,
+                  color: "#666", textDecoration: "underline", textUnderlineOffset: 2,
+                  background: "none", border: "none", padding: 0, marginTop: 10, cursor: "pointer",
+                }}
+              >
+                Pasos para un buen vídeo 3D
+                <ChevronDown
+                  size={14}
+                  style={{ transition: "transform 0.2s", transform: show3dSteps ? "rotate(180deg)" : "rotate(0deg)" }}
+                />
+              </button>
+
+              <div
+                style={{
+                  overflow: "hidden",
+                  maxHeight: show3dSteps ? 600 : 0,
+                  transition: "max-height 0.25s ease",
+                }}
+              >
+                <ul
+                  style={{
+                    fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666",
+                    fontSize: 14, lineHeight: 1.7, marginTop: 14, paddingLeft: 18,
+                    display: "flex", flexDirection: "column", gap: 10,
+                  }}
+                >
+                  <li>Graba dos vueltas: una a la altura de la pieza y otra un poco más alta (y una tercera más baja si puedes), así captamos bien tanto la parte de arriba como la base.</li>
+                  <li>Si tu pieza es de bronce o brilla, usa luz difusa en vez de luz directa de ventana o foco, así evitamos reflejos que se muevan mientras grabas.</li>
+                  <li>Coloca la obra sobre un fondo liso que no cambie durante la grabación — una pared lisa o una tela sin arrugas funciona genial.</li>
+                  <li>Si tu móvil lo permite, mantén el dedo pulsado sobre la pieza en pantalla para fijar el enfoque y la exposición antes de grabar, así la imagen no "respira" ni reenfoca a mitad de vuelta.</li>
+                  <li>No hagas zoom mientras grabas y evita movimientos bruscos o paradas.</li>
+                  <li>Con que el vídeo dure entre 30 y 60 segundos y esté en la mejor calidad que tenga tu móvil (idealmente 1080p o más) es más que suficiente.</li>
+                </ul>
+              </div>
             </div>
           </div>
 

@@ -55,7 +55,7 @@ export const FileDropzone = ({ accept, multiple, onFiles, label, hint }: FileDro
         {label}
       </p>
       {hint && (
-        <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#999", margin: "4px 0 0" }}>
+        <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14, color: "#999", margin: "4px 0 0" }}>
           {hint}
         </p>
       )}
