@@ -68,8 +68,8 @@ export const Colectores = () => {
   const lang = useLang();
   const data = COLECCIONISTAS[lang];
   const t = lang === "es"
-    ? { h: "Coleccionistas", all: "Ver todos →", featured: "Coleccionistas destacados", view: "Ver coleccionista →" }
-    : { h: "Collectors", all: "View all →", featured: "Featured collectors", view: "View collector →" };
+    ? { h: "Coleccionistas", all: "Ver todos →", view: "Ver coleccionista →" }
+    : { h: "Collectors", all: "View all →", view: "View collector →" };
 
 
   return (
@@ -79,8 +79,7 @@ export const Colectores = () => {
         <a href="#" className="link-arrow">{t.all}</a>
       </div>
 
-      <div className="border-t border-border pt-10">
-        <div className="font-body text-[12px] font-normal text-muted-line uppercase tracking-[0.18em] mb-6">{t.featured}</div>
+      <div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {data.secundarios.map((c) => (
             <article key={c.nombre} className="group grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-5 items-start">
