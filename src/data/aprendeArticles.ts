@@ -68,8 +68,8 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
         { type: "p", text: "Cada obra en Ignia lleva un certificado de autenticidad respaldado por blockchain a través de Verisart: cuando llegue el momento de vender, el comprador podrá verificar su origen sin depender de tu palabra, ni de la nuestra." },
 
         { type: "h2", text: "Un ejemplo concreto" },
-        { type: "p", text: "Pliegue III, de Alba Costa ,mármol, € 12.500, es exactamente eso: una pieza única, con procedencia documentada y un certificado verificable desde el primer día." },
-        { type: "link", label: "Ver la obra →", to: "/obra/pliegue-iii" },
+        { type: "p", text: "Laura, de Maudie Brady, bronce, € 9.990, es exactamente eso: una pieza única, con procedencia documentada (la escultura original, de tamaño natural, fue adquirida por el Museo MEAM de Barcelona) y un certificado verificable desde el primer día." },
+        { type: "link", label: "Ver la obra →", to: "/obra/db-38dfe98c-d3f4-4ecd-8784-0d0b7c1168a7" },
       ],
     },
     en: {
@@ -91,8 +91,8 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
         { type: "p", text: "Every work on Ignia carries a blockchain-backed certificate of authenticity through Verisart: when the time comes to sell, the buyer can verify its origin without relying on your word, or ours." },
 
         { type: "h2", text: "A concrete example" },
-        { type: "p", text: "Pliegue III, by Alba Costa, marble, €12,500, is exactly this: a unique piece, with documented provenance and a verifiable certificate from day one." },
-        { type: "link", label: "View the work →", to: "/obra/pliegue-iii" },
+        { type: "p", text: "Laura, by Maudie Brady, bronze, €9,990, is exactly this: a unique piece, with documented provenance (the original, life-size sculpture was acquired by the MEAM Museum in Barcelona) and a verifiable certificate from day one." },
+        { type: "link", label: "View the work →", to: "/obra/db-38dfe98c-d3f4-4ecd-8784-0d0b7c1168a7" },
       ],
     },
   },

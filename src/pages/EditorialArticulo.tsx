@@ -77,7 +77,7 @@ const EditorialArticuloPage = () => {
                 {b.text}
               </h2>
             ) : b.type === "link" ? (
-              <Link key={i} to={b.to} className="link-arrow">
+              <Link key={i} to={b.to} className="link-arrow self-start">
                 {b.label}
               </Link>
             ) : (
