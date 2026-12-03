@@ -1,6 +1,6 @@
 /// <reference types="npm:@types/react@18.3.1" />
 import * as React from 'npm:react@18.3.1'
-import { Body, Button, Container, Head, Heading, Html, Img, Preview, Text } from 'npm:@react-email/components@0.0.22'
+import { Body, Button, Container, Head, Heading, Html, Img, Link, Preview, Text } from 'npm:@react-email/components@0.0.22'
 
 const LOGO_URL = 'https://igniainstitution.com/ignia-logo-email.png'
 const DASHBOARD_URL = 'https://igniainstitution.com/dashboard'
@@ -8,11 +8,12 @@ import type { TemplateEntry } from './registry.ts'
 
 interface Props {
   name?: string
+  profileUrl?: string
 }
 
 // Always sent in English, regardless of the artist's saved language, per
 // explicit instruction — this is a one-off campaign, not a per-user flow.
-const Email = ({ name = '' }: Props) => {
+const Email = ({ name = '', profileUrl }: Props) => {
   const greetingName = name || 'there'
   return (
     <Html lang="en" dir="ltr">
@@ -50,6 +51,11 @@ const Email = ({ name = '' }: Props) => {
             None of this takes long, and it makes a real difference in how your work comes across.
           </Text>
           <Button href={DASHBOARD_URL} style={button}>Go to my dashboard</Button>
+          {profileUrl && (
+            <Text style={{ ...text, marginTop: 16 }}>
+              <Link href={profileUrl} style={link}>View my public profile on Ignia →</Link>
+            </Text>
+          )}
           <Text style={{ ...text, marginTop: 24 }}>
             Questions? Just reply to this email, we're happy to help.
           </Text>
@@ -64,7 +70,7 @@ export const template = {
   component: Email,
   subject: () => 'A few quick ways to make your Ignia profile shine',
   displayName: 'Artist upload boost (campaign)',
-  previewData: { name: 'Ada' },
+  previewData: { name: 'Ada', profileUrl: 'https://igniainstitution.com/perfil/escultor/ada-la-cadena' },
   broadcastSafe: true,
 } satisfies TemplateEntry
 
@@ -90,6 +96,7 @@ const text: React.CSSProperties = {
   margin: '0 0 16px',
   fontWeight: 400,
 }
+const link: React.CSSProperties = { color: '#121212', textDecoration: 'underline', fontSize: '15px' }
 const bulletCell: React.CSSProperties = { width: 20, verticalAlign: 'top', fontSize: '15px', color: '#121212', paddingBottom: 10 }
 const bulletText: React.CSSProperties = { fontSize: '15px', lineHeight: 1.5, color: '#121212', paddingBottom: 10 }
 const button: React.CSSProperties = {

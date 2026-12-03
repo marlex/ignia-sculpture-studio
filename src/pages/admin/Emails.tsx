@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/i18n/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
+import { artistSlug } from "@/lib/artistSlug";
 
 type TemplatePreview = {
   templateName: string;
@@ -91,7 +92,14 @@ export default function AdminEmails() {
     for (const artist of artists) {
       try {
         const { error: sendErr } = await supabase.functions.invoke("send-transactional-email", {
-          body: { templateName, recipientEmail: artist.email, templateData: { name: artist.name || "" } },
+          body: {
+            templateName,
+            recipientEmail: artist.email,
+            templateData: {
+              name: artist.name || "",
+              profileUrl: artist.name ? `https://igniainstitution.com/perfil/escultor/${artistSlug(artist.name)}` : undefined,
+            },
+          },
         });
         if (sendErr) throw sendErr;
         ok++;

@@ -12,7 +12,7 @@ import tomasPortrait from "@/assets/artist-tomas-vigo.jpg";
 // Maudie and Eric are real registered artists (not the curated static
 // catalogue), so there's no hand-picked portrait asset for them yet —
 // same fallback as the /escultores roster: use one of their own works.
-const maudiePhoto = "https://evgftbzwmlbzeuqbxynu.supabase.co/storage/v1/object/public/artwork-images/035c2e08-3e18-4ab5-95fd-8802b7de0fb6/c835126e-0360-4cf5-8f01-96cebb10a338-IMG_2764.JPG";
+const maudiePhoto = "https://evgftbzwmlbzeuqbxynu.supabase.co/storage/v1/object/public/artwork-images/035c2e08-3e18-4ab5-95fd-8802b7de0fb6/03671be9-0090-407a-ac4b-03ec3d02ffdd-IMG_3121.JPG";
 const ericPhoto = "https://evgftbzwmlbzeuqbxynu.supabase.co/storage/v1/object/public/artwork-images/0469e3cf-9049-481d-9e34-958fb3350c38/37c015f5-3200-4142-8a47-24caa07f86f3-IMG_0781r.JPG";
 
 
