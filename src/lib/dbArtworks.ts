@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { artistSlug } from "@/lib/artistSlug";
+import { localizeDescription } from "@/lib/localizeDescription";
 
 type Lang = "es" | "en";
 
@@ -19,6 +20,8 @@ export type DbWork = {
   edition: string;
   price: string;
   description: string;
+  descriptionEs?: string | null;
+  descriptionEn?: string | null;
   authenticity: string;
   dimensions?: string;
   weight?: string;
@@ -54,6 +57,8 @@ type RawArtwork = {
   artist_id: string;
   title: string;
   description: string | null;
+  description_es: string | null;
+  description_en: string | null;
   price: number | null;
   year: number | null;
   medium: string | null;
@@ -83,6 +88,8 @@ const toDbWork = (a: RawArtwork, artist: DbArtistProfile | undefined, lang: Lang
     edition: lang === "es" ? "Pieza única" : "Unique piece",
     price: formatPrice(a.price, lang),
     description: a.description || "",
+    descriptionEs: a.description_es,
+    descriptionEn: a.description_en,
     authenticity: `#${a.id.slice(0, 8)}`,
     dimensions: a.dimensions?.trim() || undefined,
     weight: a.weight_kg != null ? String(a.weight_kg).replace(".", lang === "es" ? "," : ".") : undefined,
@@ -92,7 +99,7 @@ const toDbWork = (a: RawArtwork, artist: DbArtistProfile | undefined, lang: Lang
 async function fetchApprovedWithProfiles(): Promise<{ artworks: RawArtwork[]; profiles: Record<string, DbArtistProfile> }> {
   const { data: arts } = await supabase
     .from("artworks")
-    .select("id, artist_id, title, description, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls")
+    .select("id, artist_id, title, description, description_es, description_en, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls")
     .eq("status", "aprobada")
     .not("image_url", "is", null)
     .order("created_at", { ascending: false });
@@ -119,7 +126,7 @@ export async function fetchDbWorkBySlug(slug: string, lang: Lang): Promise<DbWor
   const id = slug.slice(3);
   const { data: a } = await supabase
     .from("artworks")
-    .select("id, artist_id, title, description, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls")
+    .select("id, artist_id, title, description, description_es, description_en, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls")
     .eq("id", id)
     .eq("status", "aprobada")
     .maybeSingle();
@@ -129,7 +136,15 @@ export async function fetchDbWorkBySlug(slug: string, lang: Lang): Promise<DbWor
     .select("id, name, origin, technique, bio, instagram, website, portfolio_url, avatar_url")
     .eq("id", (a as RawArtwork).artist_id)
     .maybeSingle();
-  return toDbWork(a as RawArtwork, (prof as DbArtistProfile) || undefined, lang);
+  const raw = a as RawArtwork;
+  const work = toDbWork(raw, (prof as DbArtistProfile) || undefined, lang);
+  work.description = await localizeDescription({
+    id: raw.id,
+    description: raw.description,
+    cached: lang === "es" ? raw.description_es : raw.description_en,
+    lang,
+  });
+  return work;
 }
 
 export type DbRosterEntry = {

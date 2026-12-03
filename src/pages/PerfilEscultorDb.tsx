@@ -10,6 +10,7 @@ import { fetchDbArtistBySlug, type DbArtistProfile, type DbWork } from "@/lib/db
 import { StickyIndex } from "@/components/ignia/sculptor-profile/StickyIndex";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
 import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
+import { localizeDescription } from "@/lib/localizeDescription";
 
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then((m) => ({ default: m.GlbViewer })));
 
@@ -30,6 +31,7 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
   const lang = useLang();
   const [state, setState] = useState<{ profile: DbArtistProfile; works: DbWork[] } | null | undefined>(undefined);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [roundDescription, setRoundDescription] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -37,19 +39,33 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
     return () => { alive = false; };
   }, [slug, lang]);
 
+  // Same override as the home/Esculturas catalogue: a specific piece can
+  // be chosen as the artist's lead image instead of just the newest one.
+  const FEATURED_TITLES: Record<string, string> = { "eric-vanel": "Les Fleurs du Mal" };
+  const works = state?.works ?? [];
+  const roundWork = works.find((w) => w.glbUrl) ?? works[0];
+
+  useEffect(() => {
+    if (!roundWork?.description) { setRoundDescription(roundWork?.description || null); return; }
+    const cached = lang === "es" ? roundWork.descriptionEs : roundWork.descriptionEn;
+    setRoundDescription(roundWork.description);
+    if (cached) { setRoundDescription(cached); return; }
+    let alive = true;
+    localizeDescription({ id: roundWork.id, description: roundWork.description, cached, lang }).then((text) => {
+      if (alive) setRoundDescription(text);
+    });
+    return () => { alive = false; };
+  }, [roundWork?.id, roundWork?.description, lang]);
+
   if (state === undefined) return null;
   if (state === null) return <NotFound />;
 
-  const { profile, works } = state;
+  const { profile } = state;
   const name = profile.name || (lang === "es" ? "Artista Ignia" : "Ignia artist");
   const firstName = name.split(" ")[0];
   const bioText = clean(profile.bio || "");
   const statement = bioText ? excerpt(bioText, 160) : null;
-  // Same override as the home/Esculturas catalogue: a specific piece can
-  // be chosen as the artist's lead image instead of just the newest one.
-  const FEATURED_TITLES: Record<string, string> = { "eric-vanel": "Les Fleurs du Mal" };
   const openerWork = works.find((w) => w.title === FEATURED_TITLES[slug]) ?? works[0];
-  const roundWork = works.find((w) => w.glbUrl) ?? works[0];
   const useHalfPage = !openerWork;
 
   const t = lang === "es"
@@ -178,9 +194,9 @@ export default function PerfilEscultorDb({ slug }: { slug: string }) {
                   {roundWork.year} · {roundWork.material}
                 </div>
                 <div className="font-body text-[16px] font-normal text-ink mb-6">{roundWork.price}</div>
-                {roundWork.description && (
+                {roundDescription && (
                   <p className="font-body text-[16px] font-normal text-gray leading-relaxed mb-8 max-w-[480px]">
-                    {excerpt(roundWork.description, 220)}
+                    {excerpt(roundDescription, 220)}
                   </p>
                 )}
                 <Link to={`/obra/${roundWork.slug}`} className="link-arrow font-body text-[13px]">{t.viewWork}</Link>

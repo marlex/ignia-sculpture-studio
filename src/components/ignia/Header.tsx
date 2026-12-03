@@ -28,7 +28,7 @@ const NAV_LEFT: Record<"es" | "en", NavItem[]> = {
 const NAV_RIGHT: Record<"es" | "en", NavItem[]> = {
   es: [
     { label: "Esculturas", to: "/coleccion" },
-    { label: "Galleries", to: "/galleries" },
+    { label: "Galerías", to: "/galleries" },
   ],
   en: [
     { label: "Sculptures", to: "/coleccion" },
