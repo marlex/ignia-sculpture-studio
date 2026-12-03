@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLang } from "@/i18n/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
+import { rejectArtwork } from "@/lib/rejectArtwork";
+import { RejectArtworkModal } from "@/components/admin/RejectArtworkModal";
 
 type Status = "pendiente" | "aprobada" | "rechazada";
 
@@ -16,6 +18,7 @@ type Artwork = {
   dimensions: string | null;
   weight_kg: number | null;
   status: Status;
+  rejection_reason: string | null;
   created_at: string;
   image_url: string | null;
   image_urls: string[] | null;
@@ -47,6 +50,9 @@ export default function AdminObraDetalle() {
   const [artwork, setArtwork] = useState<Artwork | null>(null);
   const [artist, setArtist] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showRejectModal, setShowRejectModal] = useState(false);
+  const [rejecting, setRejecting] = useState(false);
+  const [rejectError, setRejectError] = useState<string | null>(null);
 
   const t = lang === "es"
     ? {
@@ -59,6 +65,8 @@ export default function AdminObraDetalle() {
         statusLabel: { pendiente: "Pendiente", aprobada: "Aprobada", rechazada: "Rechazada" } as Record<Status, string>,
         video: "Vídeo", model: "Modelo 3D", viewVideo: "Ver vídeo", uploadGlb: "Subir GLB",
         modelReady: "✓ Listo",
+        rejectionReason: "Motivo del rechazo (enviado al artista)",
+        rejectError: "No se pudo rechazar la obra. Inténtalo de nuevo.",
       }
     : {
         back: "← Back to Artworks",
@@ -70,6 +78,8 @@ export default function AdminObraDetalle() {
         statusLabel: { pendiente: "Pending", aprobada: "Approved", rechazada: "Rejected" } as Record<Status, string>,
         video: "Video", model: "3D model", viewVideo: "View video", uploadGlb: "Upload GLB",
         modelReady: "✓ Ready",
+        rejectionReason: "Rejection reason (sent to the artist)",
+        rejectError: "Could not reject the artwork. Please try again.",
       };
 
   const load = async () => {
@@ -77,7 +87,7 @@ export default function AdminObraDetalle() {
     setLoading(true);
     const { data: art } = await supabase
       .from("artworks")
-      .select("id, artist_id, title, description, price, year, medium, dimensions, weight_kg, status, created_at, image_url, image_urls, video_url, glb_url, model_status, process_story, process_photo_urls")
+      .select("id, artist_id, title, description, price, year, medium, dimensions, weight_kg, status, rejection_reason, created_at, image_url, image_urls, video_url, glb_url, model_status, process_story, process_photo_urls")
       .eq("id", id)
       .maybeSingle();
     setArtwork((art as Artwork) || null);
@@ -94,6 +104,27 @@ export default function AdminObraDetalle() {
     if (!id) return;
     await supabase.from("artworks").update({ status }).eq("id", id);
     load();
+  };
+
+  const handleReject = async (reason: string) => {
+    if (!artwork) return;
+    setRejecting(true);
+    setRejectError(null);
+    try {
+      await rejectArtwork({
+        artworkId: artwork.id,
+        title: artwork.title,
+        reason,
+        artistEmail: artist?.email,
+        artistName: artist?.name,
+      });
+      setShowRejectModal(false);
+      load();
+    } catch {
+      setRejectError(t.rejectError);
+    } finally {
+      setRejecting(false);
+    }
   };
 
   const uploadGlb = async (file: File) => {
@@ -166,6 +197,9 @@ export default function AdminObraDetalle() {
           <Field label={t.dimensions} value={artwork.dimensions} noValue={t.noValue} />
           <Field label={t.weight} value={artwork.weight_kg != null ? `${artwork.weight_kg} kg` : null} noValue={t.noValue} />
           <Field label={t.description} value={artwork.description} noValue={t.noValue} multiline />
+          {artwork.status === "rechazada" && (
+            <Field label={t.rejectionReason} value={artwork.rejection_reason} noValue={t.noValue} multiline />
+          )}
           {artwork.process_story && <Field label={t.process} value={artwork.process_story} noValue={t.noValue} multiline />}
           <Field
             label={t.model}
@@ -185,13 +219,28 @@ export default function AdminObraDetalle() {
           )}
 
           {artwork.status === "pendiente" && (
-            <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
-              <button style={tabBtn(false)} onClick={() => updateStatus("aprobada")}>{t.approve}</button>
-              <button style={tabBtn(false)} onClick={() => updateStatus("rechazada")}>{t.reject}</button>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12, alignItems: "flex-start" }}>
+              <div style={{ display: "flex", gap: 8 }}>
+                <button style={tabBtn(false)} onClick={() => updateStatus("aprobada")}>{t.approve}</button>
+                <button style={tabBtn(false)} onClick={() => setShowRejectModal(true)}>{t.reject}</button>
+              </div>
+              {rejectError && (
+                <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 14, color: "#B3261E", margin: 0 }}>{rejectError}</p>
+              )}
             </div>
           )}
         </div>
       </div>
+
+      {showRejectModal && (
+        <RejectArtworkModal
+          title={artwork.title}
+          lang={lang}
+          busy={rejecting}
+          onCancel={() => setShowRejectModal(false)}
+          onConfirm={handleReject}
+        />
+      )}
     </div>
   );
 }

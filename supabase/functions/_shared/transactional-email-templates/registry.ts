@@ -8,6 +8,7 @@ import { template as artistUploadReminder } from './artist-upload-reminder.tsx'
 import { template as artworkReceived } from './artwork-received.tsx'
 import { template as adminNewArtwork } from './admin-new-artwork.tsx'
 import { template as artistInvitation } from './artist-invitation.tsx'
+import { template as artworkRejected } from './artwork-rejected.tsx'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -27,4 +28,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'artwork-received': artworkReceived,
   'admin-new-artwork': adminNewArtwork,
   'artist-invitation': artistInvitation,
+  'artwork-rejected': artworkRejected,
 }

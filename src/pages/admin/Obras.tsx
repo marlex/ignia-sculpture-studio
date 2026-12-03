@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "@/i18n/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
+import { rejectArtwork } from "@/lib/rejectArtwork";
+import { RejectArtworkModal } from "@/components/admin/RejectArtworkModal";
 
 type Status = "pendiente" | "aprobada" | "rechazada";
 
@@ -22,6 +24,7 @@ type Artwork = {
 type Profile = {
   id: string;
   email: string;
+  name: string | null;
   role: string;
   founding_artist: boolean;
 };
@@ -84,6 +87,9 @@ export default function Obras() {
   const [profiles, setProfiles] = useState<Record<string, Profile>>({});
   const [filter, setFilter] = useState<Filter>("todas");
   const [loading, setLoading] = useState(true);
+  const [rejectTarget, setRejectTarget] = useState<Artwork | null>(null);
+  const [rejecting, setRejecting] = useState(false);
+  const [rejectError, setRejectError] = useState<string | null>(null);
 
   const t = lang === "es"
     ? {
@@ -100,6 +106,7 @@ export default function Obras() {
         approve: "Aprobar",
         reject: "Rechazar",
         pending_label: "Pendientes de aprobación",
+        rejectError: "No se pudo rechazar la obra. Inténtalo de nuevo.",
       }
     : {
         title: "Artworks",
@@ -115,13 +122,14 @@ export default function Obras() {
         approve: "Approve",
         reject: "Reject",
         pending_label: "Pending approval",
+        rejectError: "Could not reject the artwork. Please try again.",
       };
 
   const load = async () => {
     setLoading(true);
     const { data: profs } = await supabase
       .from("profiles")
-      .select("id, email, role, founding_artist")
+      .select("id, email, name, role, founding_artist")
       .eq("role", "artist");
     const profList = (profs as Profile[]) || [];
     const eligible = profList.filter((p) => p.founding_artist === true);
@@ -161,6 +169,28 @@ export default function Obras() {
   const updateStatus = async (id: string, status: Status) => {
     await supabase.from("artworks").update({ status }).eq("id", id);
     load();
+  };
+
+  const handleReject = async (reason: string) => {
+    if (!rejectTarget) return;
+    const artist = profiles[rejectTarget.artist_id];
+    setRejecting(true);
+    setRejectError(null);
+    try {
+      await rejectArtwork({
+        artworkId: rejectTarget.id,
+        title: rejectTarget.title,
+        reason,
+        artistEmail: artist?.email,
+        artistName: artist?.name,
+      });
+      setRejectTarget(null);
+      load();
+    } catch {
+      setRejectError(t.rejectError);
+    } finally {
+      setRejecting(false);
+    }
   };
 
   const uploadGlb = async (artwork: Artwork, file: File) => {
@@ -275,7 +305,7 @@ export default function Obras() {
                         >{t.approve}</button>
                         <button
                           style={{ ...tabBtn(false), padding: "6px 12px" }}
-                          onClick={() => updateStatus(a.id, "rechazada")}
+                          onClick={() => setRejectTarget(a)}
                         >{t.reject}</button>
                       </div>
                     )}
@@ -286,6 +316,20 @@ export default function Obras() {
           </tbody>
         </table>
       </div>
+
+      {rejectError && (
+        <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 14, color: "#B3261E", marginTop: 16 }}>{rejectError}</p>
+      )}
+
+      {rejectTarget && (
+        <RejectArtworkModal
+          title={rejectTarget.title}
+          lang={lang}
+          busy={rejecting}
+          onCancel={() => setRejectTarget(null)}
+          onConfirm={handleReject}
+        />
+      )}
     </div>
   );
 }
