@@ -105,8 +105,8 @@ export const Artistas = ({ showHeader = false }: ArtistasProps) => {
           </div>
         )}
 
-        <article className="grid grid-cols-1 md:grid-cols-[13fr_7fr] gap-8 md:gap-14 items-center mb-16">
-          <Link to={`/perfil/escultor/${slugify(featured.nombre)}`} aria-label={featured.nombre} className="block aspect-square md:aspect-[16/9] overflow-hidden bg-secondary group">
+        <article className="grid grid-cols-1 md:grid-cols-[13fr_7fr] gap-8 md:gap-14 md:items-stretch mb-16">
+          <Link to={`/perfil/escultor/${slugify(featured.nombre)}`} aria-label={featured.nombre} className="block aspect-square md:aspect-auto overflow-hidden bg-secondary group">
             <img src={featured.foto} alt={featured.nombre} loading="lazy" width={1600} height={900} className="w-full h-full object-cover object-center" />
           </Link>
           <div>
