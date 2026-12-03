@@ -7,9 +7,13 @@ import barcelo from "@/assets/artist-miquel-barcelo-real.jpg";
 import chillida from "@/assets/artist-eduardo-chillida-real.jpg";
 import ulmuk from "@/assets/ada-la-cadena-taller.png";
 import helena from "@/assets/artist-helena-vazquez-new.png";
-import luciaPortrait from "@/assets/artist-lucia-pardo-new.jpg";
-import pabloPortrait from "@/assets/artist-pablo-reyes-new.jpg";
 import tomasPortrait from "@/assets/artist-tomas-vigo.jpg";
+
+// Maudie and Eric are real registered artists (not the curated static
+// catalogue), so there's no hand-picked portrait asset for them yet —
+// same fallback as the /escultores roster: use one of their own works.
+const maudiePhoto = "https://evgftbzwmlbzeuqbxynu.supabase.co/storage/v1/object/public/artwork-images/035c2e08-3e18-4ab5-95fd-8802b7de0fb6/c835126e-0360-4cf5-8f01-96cebb10a338-IMG_2764.JPG";
+const ericPhoto = "https://evgftbzwmlbzeuqbxynu.supabase.co/storage/v1/object/public/artwork-images/0469e3cf-9049-481d-9e34-958fb3350c38/37c015f5-3200-4142-8a47-24caa07f86f3-IMG_0781r.JPG";
 
 
 const slugify = (s: string) =>
@@ -18,37 +22,37 @@ const slugify = (s: string) =>
 const IGNIA_ARTISTS = {
   es: {
     featured: {
-      foto: helena,
-      nombre: "Helena Vázquez",
-      esp: "Bronce, figura y materia",
-      obras: "Estudio de la figura en bronce",
-      titular: "“El bronce guarda el silencio del cuerpo.”",
+      foto: maudiePhoto,
+      nombre: "Maudie Brady",
+      esp: "Bronce, figura y anatomía",
+      obras: "Estudio académico de la figura",
+      titular: "“La incomodidad habla de vulnerabilidad y de lo posible.”",
       extracto:
-        "Helena Vázquez modela la figura humana en bronce patinado con una economía de gestos que potencia su presencia. Sus piezas dialogan con el espacio a través del silencio, de la tensión entre la piel del metal y la memoria del cuerpo.",
-      tiempo: "10 min de lectura",
+        "Maudie Brady enseña escultura y anatomía en la Academia de Arte de Florencia, donde el cuerpo es a la vez su tema y su método. Sus figuras se mueven entre la vulnerabilidad y el control, construidas con la misma precisión académica que enseña cada día.",
+      tiempo: "8 min de lectura",
     },
     secundarios: [
       { foto: ulmuk, nombre: "Ada La Cadena", esp: "Cerámica, figura y ornamento", extracto: "Jarrones antropomorfos donde el ornamento florece sobre el rostro, llevando la cerámica mediterránea a un territorio íntimo y contemporáneo." },
-      { foto: luciaPortrait, nombre: "Lucía Pardo", esp: "Cerámica esmaltada y origen", extracto: "Formas primarias en cerámica esmaltada que evocan el gesto fundacional del barro." },
-      { foto: pabloPortrait, nombre: "Pablo Reyes", esp: "Bronce y figura esbelta", extracto: "Bronces de figura alargada que exploran la verticalidad y el eco del cuerpo en el espacio." },
+      { foto: helena, nombre: "Helena Vázquez", esp: "Bronce, figura y materia", extracto: "Figuras en bronce patinado construidas con una economía de gestos, donde la tensión entre el metal y la memoria del cuerpo se vuelve presencia." },
+      { foto: ericPhoto, nombre: "Eric VANEL", esp: "Bronce, mito y presencia", extracto: "Bronces figurativos fundidos a la cera perdida, donde el mito antiguo se encuentra con figuras femeninas soberanas e híbridas." },
       { foto: tomasPortrait, nombre: "Tomás Vigo", esp: "Vidrio soplado y luz", extracto: "Piezas de vidrio soplado donde la luz atraviesa la materia y construye volumen." },
     ],
   },
   en: {
     featured: {
-      foto: helena,
-      nombre: "Helena Vázquez",
-      esp: "Bronze, figure and matter",
-      obras: "Study of the bronze figure",
-      titular: "“Bronze keeps the silence of the body.”",
+      foto: maudiePhoto,
+      nombre: "Maudie Brady",
+      esp: "Bronze, figure and anatomy",
+      obras: "Academic study of the figure",
+      titular: "“The discomfort speaks of vulnerability and of what's possible.”",
       extracto:
-        "Helena Vázquez models the human figure in patinated bronze with an economy of gesture that heightens its presence. Her pieces dialogue with space through silence, through the tension between the skin of metal and the memory of the body.",
-      tiempo: "10 min read",
+        "Maudie Brady teaches sculpture and anatomy at the Florence Academy of Art, where the body is both her subject and her method. Her figures move between vulnerability and control, built with the same academic precision she teaches every day.",
+      tiempo: "8 min read",
     },
     secundarios: [
       { foto: ulmuk, nombre: "Ada La Cadena", esp: "Ceramic, figure and ornament", extracto: "Anthropomorphic vases where ornament blossoms across the face, bringing Mediterranean ceramics into intimate, contemporary territory." },
-      { foto: luciaPortrait, nombre: "Lucía Pardo", esp: "Glazed ceramic and origin", extracto: "Primary forms in glazed ceramic that evoke the founding gesture of clay." },
-      { foto: pabloPortrait, nombre: "Pablo Reyes", esp: "Bronze and slender figure", extracto: "Elongated bronze figures that explore verticality and the echo of the body in space." },
+      { foto: helena, nombre: "Helena Vázquez", esp: "Bronze, figure and matter", extracto: "Patinated bronze figures built with an economy of gesture, where the tension between metal and the memory of the body becomes presence." },
+      { foto: ericPhoto, nombre: "Eric VANEL", esp: "Bronze, myth and presence", extracto: "Figurative bronzes cast in lost-wax editions, where ancient myth meets sovereign, hybrid female forms." },
       { foto: tomasPortrait, nombre: "Tomás Vigo", esp: "Blown glass and light", extracto: "Blown-glass pieces where light passes through matter and builds volume." },
     ],
   },
