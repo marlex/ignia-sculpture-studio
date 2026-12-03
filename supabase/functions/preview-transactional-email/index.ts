@@ -47,6 +47,7 @@ Deno.serve(async (req) => {
     html: string
     status: 'ready' | 'preview_data_required' | 'render_failed'
     errorMessage?: string
+    broadcastSafe?: boolean
   }> = []
 
   for (const name of templateNames) {
@@ -60,6 +61,7 @@ Deno.serve(async (req) => {
         subject: '',
         html: '',
         status: 'preview_data_required',
+        broadcastSafe: entry.broadcastSafe,
       })
       continue
     }
@@ -79,6 +81,7 @@ Deno.serve(async (req) => {
         subject: resolvedSubject,
         html,
         status: 'ready',
+        broadcastSafe: entry.broadcastSafe,
       })
     } catch (err) {
       console.error('Failed to render template for preview', {

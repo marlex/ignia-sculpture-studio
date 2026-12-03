@@ -9,7 +9,10 @@ type TemplatePreview = {
   html: string;
   status: "ready" | "preview_data_required" | "render_failed";
   errorMessage?: string;
+  broadcastSafe?: boolean;
 };
+
+type ArtistContact = { email: string; name: string | null };
 
 const cellStyle: React.CSSProperties = {
   padding: "12px 10px", fontFamily: "Hanken Grotesk, sans-serif",
@@ -36,6 +39,9 @@ export default function AdminEmails() {
   const [testEmail, setTestEmail] = useState("");
   const [sendingFor, setSendingFor] = useState<string | null>(null);
   const [sentMsg, setSentMsg] = useState<string | null>(null);
+  const [artists, setArtists] = useState<ArtistContact[]>([]);
+  const [broadcasting, setBroadcasting] = useState<string | null>(null);
+  const [broadcastMsg, setBroadcastMsg] = useState<Record<string, string>>({});
 
   const t = lang === "es"
     ? {
@@ -43,12 +49,22 @@ export default function AdminEmails() {
         name: "Nombre", subject: "Asunto", preview: "Ver", close: "Cerrar",
         testPlaceholder: "Email de prueba", send: "Enviar prueba", sending: "Enviando…",
         sent: "Enviado.", failed: "No se pudo enviar.", notReady: "Sin datos de previsualización.",
+        broadcast: "Enviar a todos los artistas",
+        broadcastConfirm: (n: number) => `¿Enviar este email a ${n} artista(s) registrados ahora mismo?`,
+        broadcastSending: "Enviando…",
+        broadcastDone: (ok: number, fail: number) => `Enviado a ${ok} artista(s)${fail ? `, ${fail} fallaron` : ""}.`,
+        broadcastEmpty: "No hay artistas registrados.",
       }
     : {
         title: "Emails", subtitle: "Every transactional email Ignia sends: name, subject and preview.",
         name: "Name", subject: "Subject", preview: "Preview", close: "Close",
         testPlaceholder: "Test email", send: "Send test", sending: "Sending…",
         sent: "Sent.", failed: "Could not send.", notReady: "No preview data.",
+        broadcast: "Send to all artists",
+        broadcastConfirm: (n: number) => `Send this email to ${n} registered artist(s) right now?`,
+        broadcastSending: "Sending…",
+        broadcastDone: (ok: number, fail: number) => `Sent to ${ok} artist(s)${fail ? `, ${fail} failed` : ""}.`,
+        broadcastEmpty: "No registered artists.",
       };
 
   useEffect(() => {
@@ -60,7 +76,32 @@ export default function AdminEmails() {
       setTemplates((data as any)?.templates || []);
       setLoading(false);
     })();
+    (async () => {
+      const { data } = await supabase.from("profiles").select("email, name").eq("role", "artist");
+      setArtists((data as ArtistContact[]) || []);
+    })();
   }, []);
+
+  const sendBroadcast = async (templateName: string) => {
+    if (artists.length === 0) { setBroadcastMsg((m) => ({ ...m, [templateName]: t.broadcastEmpty })); return; }
+    if (!window.confirm(t.broadcastConfirm(artists.length))) return;
+    setBroadcasting(templateName);
+    setBroadcastMsg((m) => ({ ...m, [templateName]: "" }));
+    let ok = 0, fail = 0;
+    for (const artist of artists) {
+      try {
+        const { error: sendErr } = await supabase.functions.invoke("send-transactional-email", {
+          body: { templateName, recipientEmail: artist.email, templateData: { name: artist.name || "" } },
+        });
+        if (sendErr) throw sendErr;
+        ok++;
+      } catch {
+        fail++;
+      }
+    }
+    setBroadcasting(null);
+    setBroadcastMsg((m) => ({ ...m, [templateName]: t.broadcastDone(ok, fail) }));
+  };
 
   const sendTest = async (templateName: string) => {
     if (!testEmail) return;
@@ -130,7 +171,21 @@ export default function AdminEmails() {
                     >
                       {sendingFor === tpl.templateName ? t.sending : t.send}
                     </button>
+                    {tpl.status === "ready" && tpl.broadcastSafe && (
+                      <button
+                        style={btnStyle}
+                        disabled={broadcasting === tpl.templateName}
+                        onClick={() => sendBroadcast(tpl.templateName)}
+                      >
+                        {broadcasting === tpl.templateName ? t.broadcastSending : `${t.broadcast} (${artists.length})`}
+                      </button>
+                    )}
                   </div>
+                  {broadcastMsg[tpl.templateName] && (
+                    <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, color: "#666", margin: "6px 0 0" }}>
+                      {broadcastMsg[tpl.templateName]}
+                    </p>
+                  )}
                 </td>
               </tr>
             ))}

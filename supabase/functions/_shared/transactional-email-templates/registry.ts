@@ -9,6 +9,7 @@ import { template as artworkReceived } from './artwork-received.tsx'
 import { template as adminNewArtwork } from './admin-new-artwork.tsx'
 import { template as artistInvitation } from './artist-invitation.tsx'
 import { template as artworkRejected } from './artwork-rejected.tsx'
+import { template as artistUploadBoost } from './artist-upload-boost.tsx'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -16,6 +17,11 @@ export interface TemplateEntry {
   displayName?: string
   previewData?: Record<string, any>
   to?: string
+  // Safe to blast to every artist at once: needs only a generic {name}
+  // (no per-record data like an artwork title or a rejection reason),
+  // and isn't tied to a specific one-off action like an approval.
+  // Shown with a "send to all artists" action in the admin email library.
+  broadcastSafe?: boolean
 }
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
@@ -29,4 +35,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'admin-new-artwork': adminNewArtwork,
   'artist-invitation': artistInvitation,
   'artwork-rejected': artworkRejected,
+  'artist-upload-boost': artistUploadBoost,
 }
