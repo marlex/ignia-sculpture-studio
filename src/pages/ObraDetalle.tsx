@@ -221,6 +221,16 @@ const ObraDetalle = () => {
     ? `${(o.description || "").replace(/\s+/g, " ").trim().slice(0, 137)} ${o.material}, ${o.year}. ${o.price}.`
     : "";
 
+  const breadcrumbSchema = o ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Ignia Institution", item: "https://igniainstitution.com/" },
+      { "@type": "ListItem", position: 2, name: lang === "es" ? "Colección" : "Collection", item: "https://igniainstitution.com/coleccion" },
+      { "@type": "ListItem", position: 3, name: o.title, item: `https://igniainstitution.com/obra/${slug}` },
+    ],
+  } : null;
+
   const productSchema = o ? (() => {
     const priceNum = Number(String(o.price).replace(/[^\d]/g, ""));
     const absoluteImage = o.image.startsWith("http") ? o.image : `https://igniainstitution.com${o.image}`;
@@ -254,7 +264,7 @@ const ObraDetalle = () => {
   return (
     <main className="pt-40 bg-white">
       <Seo title={seoTitle} description={seoDescription} path={`/obra/${slug}`} image={o?.image} type="article" />
-      {productSchema && <StructuredData data={productSchema} />}
+      {productSchema && <StructuredData data={[productSchema, breadcrumbSchema]} />}
       <Header theme="light" />
 
       <section className="px-6 md:px-12 pt-10 pb-20 md:pb-14">

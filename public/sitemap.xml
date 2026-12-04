@@ -1,307 +1,349 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://igniagallery.com/</loc>
+    <loc>https://igniainstitution.com/</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/coleccion</loc>
+    <loc>https://igniainstitution.com/coleccion</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/escultores</loc>
+    <loc>https://igniainstitution.com/escultores</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/ignia-gallery</loc>
+    <loc>https://igniainstitution.com/ignia-gallery</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/aprende</loc>
+    <loc>https://igniainstitution.com/guidance</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/galleries</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/join/escultores</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/join/coleccionistas</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/join/galerias</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/join/curadores</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/join/advisors</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://igniainstitution.com/aprende</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/aprende/como-leer-patina-bronce</loc>
+    <loc>https://igniainstitution.com/aprende/como-leer-patina-bronce</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/aprende/fotografiar-escultura</loc>
+    <loc>https://igniainstitution.com/aprende/fotografiar-escultura</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/aprende/ediciones-unicas-vs-limitadas</loc>
+    <loc>https://igniainstitution.com/aprende/ediciones-unicas-vs-limitadas</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/aprende/jaume-plensa</loc>
+    <loc>https://igniainstitution.com/aprende/jaume-plensa</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/aprende/cristina-iglesias</loc>
+    <loc>https://igniainstitution.com/aprende/cristina-iglesias</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/editorial</loc>
+    <loc>https://igniainstitution.com/editorial</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/editorial/bronce-contemporaneo</loc>
+    <loc>https://igniainstitution.com/editorial/bronce-contemporaneo</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/editorial/acero-corten-paisaje</loc>
+    <loc>https://igniainstitution.com/editorial/acero-corten-paisaje</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/editorial/helena-vazquez-entrevista</loc>
+    <loc>https://igniainstitution.com/editorial/helena-vazquez-entrevista</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/editorial/coleccionar-escultura-hoy</loc>
+    <loc>https://igniainstitution.com/editorial/coleccionar-escultura-hoy</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/carmen-aldea</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/carmen-aldea</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/helena-vazquez</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/helena-vazquez</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/marcos-iriarte</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/marcos-iriarte</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/alba-costa</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/alba-costa</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/diego-lara</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/diego-lara</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/sofia-mendez</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/sofia-mendez</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/ada-la-cadena</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/ada-la-cadena</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/lucia-pardo</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/lucia-pardo</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/pablo-reyes</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/pablo-reyes</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/ines-ferrer</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/ines-ferrer</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/tomas-vigo</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/tomas-vigo</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/ana-ruiz</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/ana-ruiz</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/camila-soler</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/camila-soler</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/perfil/escultor/mateo-rivas</loc>
+    <loc>https://igniainstitution.com/perfil/escultor/mateo-rivas</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/vinculo</loc>
+    <loc>https://igniainstitution.com/obra/vinculo</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/mujer-y-nino</loc>
+    <loc>https://igniainstitution.com/obra/mujer-y-nino</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/torsion-i</loc>
+    <loc>https://igniainstitution.com/obra/torsion-i</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/confluencia</loc>
+    <loc>https://igniainstitution.com/obra/confluencia</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/pliegue-iii</loc>
+    <loc>https://igniainstitution.com/obra/pliegue-iii</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/vertigo</loc>
+    <loc>https://igniainstitution.com/obra/vertigo</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/raiz</loc>
+    <loc>https://igniainstitution.com/obra/raiz</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/ulmuk-vase</loc>
+    <loc>https://igniainstitution.com/obra/ulmuk-vase</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/origen</loc>
+    <loc>https://igniainstitution.com/obra/origen</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/eco</loc>
+    <loc>https://igniainstitution.com/obra/eco</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/quietud-alabastro</loc>
+    <loc>https://igniainstitution.com/obra/quietud-alabastro</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/luz-interior</loc>
+    <loc>https://igniainstitution.com/obra/luz-interior</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/arco</loc>
+    <loc>https://igniainstitution.com/obra/arco</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/memoria</loc>
+    <loc>https://igniainstitution.com/obra/memoria</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/nexo</loc>
+    <loc>https://igniainstitution.com/obra/nexo</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/latido</loc>
+    <loc>https://igniainstitution.com/obra/latido</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/orbita</loc>
+    <loc>https://igniainstitution.com/obra/orbita</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/mineral</loc>
+    <loc>https://igniainstitution.com/obra/mineral</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/obra/respiro</loc>
+    <loc>https://igniainstitution.com/obra/respiro</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/legal/terminos</loc>
+    <loc>https://igniainstitution.com/legal/terminos</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/legal/privacidad</loc>
+    <loc>https://igniainstitution.com/legal/privacidad</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://igniagallery.com/legal/envios-y-devoluciones</loc>
+    <loc>https://igniainstitution.com/legal/envios-y-devoluciones</loc>
     <lastmod>2026-06-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

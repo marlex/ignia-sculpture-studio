@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://igniagallery.com/sitemap.xml
+Sitemap: https://igniainstitution.com/sitemap.xml
