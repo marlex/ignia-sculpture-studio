@@ -64,6 +64,13 @@ const Guidance = () => {
     bookCta: "Reservar sesión →",
     morAdvisorsSoon: "Más advisors uniéndose próximamente.",
     wallStatement: "Ojos expertos sobre tu obra.",
+    benefitsTitle: "Por qué Guidance",
+    benefits: [
+      { t: "Criterio de mercado real", d: "No un generalista de arte: alguien que conoce el mercado específico de la escultura, sus materiales y su valoración." },
+      { t: "Respuesta en 24 horas", d: "Confirmamos fecha, hora y pago en menos de un día — sin esperas indefinidas." },
+      { t: "Precio fijo, sin sorpresas", d: "150€ por sesión. Sin comisión oculta, sin suscripción, sin letra pequeña." },
+      { t: "100% privado", d: "La sesión queda solo entre tú y tu advisor. Tu obra y tu decisión no se exponen a nadie más." },
+    ],
     howTitle: "Cómo funciona",
     steps: [
       { label: "Paso 1", desc: "Elige tu sesión y reserva." },
@@ -87,6 +94,13 @@ const Guidance = () => {
     bookCta: "Book session →",
     morAdvisorsSoon: "More advisors joining soon.",
     wallStatement: "Expert eyes on your work.",
+    benefitsTitle: "Why Guidance",
+    benefits: [
+      { t: "Real market judgement", d: "Not a generalist art advisor: someone who knows the specific sculpture market, its materials and its valuation." },
+      { t: "24-hour response", d: "We confirm date, time and payment in under a day — no indefinite waiting." },
+      { t: "Fixed price, no surprises", d: "150€ per session. No hidden commission, no subscription, no fine print." },
+      { t: "100% private", d: "The session stays between you and your advisor. Your work and your decision aren't exposed to anyone else." },
+    ],
     howTitle: "How it works",
     steps: [
       { label: "Step 1", desc: "Choose your session and book it." },
@@ -304,6 +318,25 @@ const Guidance = () => {
         >
           {t.wallStatement}
         </h2>
+      </section>
+
+      {/* 4b. POR QUÉ GUIDANCE — BENEFICIOS */}
+      <section style={{ padding: "120px 24px", background: "#FFFFFF" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <h2 style={{ ...H2_STYLE, marginBottom: 56, textAlign: "center" }}>{t.benefitsTitle}</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 48 }}>
+            {t.benefits.map((b, i) => (
+              <div key={i}>
+                <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, lineHeight: 1.2, margin: "0 0 12px" }}>
+                  {b.t}
+                </h3>
+                <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666666", fontSize: 15, lineHeight: 1.6, margin: 0 }}>
+                  {b.d}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 5. HOW IT WORKS, centrado en reservar */}
