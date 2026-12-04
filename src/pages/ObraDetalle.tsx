@@ -633,7 +633,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
           : (dbProfile?.origin || "");
         const rest = bio && location ? bioText.slice(firstDot + 2) : bioText;
         const portrait = bio?.retrato || dbProfile?.avatar_url || undefined;
-        const initials = o.artist.split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase();
+        const initialsArr = o.artist.split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase() || "");
         const female = /a$/i.test(o.artist.split(/\s+/)[0] || "");
         const header = lang === "es"
           ? (female ? "SOBRE LA ARTISTA" : "SOBRE EL ARTISTA")
@@ -651,18 +651,24 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                       className="relative w-full h-full"
                       style={{ background: "linear-gradient(145deg, #1f1f1f 0%, #0a0a0a 55%, #000000 100%)" }}
                     >
-                      <span
-                        className="absolute inset-0 flex items-center justify-center font-display font-light leading-none select-none whitespace-nowrap"
-                        style={{
-                          fontSize: "clamp(180px, 24vw, 300px)",
-                          letterSpacing: "-0.07em",
-                          color: "#F2EEE4",
-                          transform: "rotate(-7deg) scale(1.3) translate(-1%, 2%)",
-                          textShadow: "0 2px 50px rgba(0,0,0,0.55)",
-                        }}
-                      >
-                        {initials}
-                      </span>
+                      {initialsArr.map((ch, i) => (
+                        <span
+                          key={i}
+                          className="absolute font-display font-light leading-none select-none"
+                          style={{
+                            fontSize: "clamp(200px, 28vw, 340px)",
+                            color: "#F2EEE4",
+                            textShadow: "0 2px 50px rgba(0,0,0,0.55)",
+                            top: i === 0 ? "-10%" : "32%",
+                            left: i === 0 ? "-14%" : "20%",
+                            transform: `rotate(${i === 0 ? -26 : -26}deg)`,
+                            opacity: i === 0 ? 0.55 : 1,
+                            zIndex: i,
+                          }}
+                        >
+                          {ch}
+                        </span>
+                      ))}
                       <div className="absolute inset-0" style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)" }} />
                     </div>
                   )}
