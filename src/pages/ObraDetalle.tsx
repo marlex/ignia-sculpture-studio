@@ -289,7 +289,7 @@ const ObraDetalle = () => {
             )}
 
 
-            <div className="relative w-full aspect-square bg-secondary overflow-hidden">
+            <div className="relative w-full aspect-[4/5] bg-secondary overflow-hidden">
               {mode === "3d" && has3d ? (
                 <Suspense fallback={<div className="absolute inset-0 bg-secondary" />}><GlbViewer url={o.glbUrl!} /></Suspense>
               ) : (
@@ -754,9 +754,9 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                   <Link
                     key={w.key}
                     to={`/obra/${w.slug}`}
-                    className={`group shrink-0 snap-start block ${others.length === 1 ? "w-full sm:w-[480px] md:w-[620px]" : "w-[260px] sm:w-[300px] md:w-[360px]"}`}
+                    className={`group snap-start block ${others.length === 1 ? "w-full" : "shrink-0 w-[260px] sm:w-[300px] md:w-[360px]"}`}
                   >
-                    <div className={`${others.length === 1 ? "aspect-[16/10]" : "aspect-[4/5]"} bg-secondary overflow-hidden mb-4`}>
+                    <div className={`${others.length === 1 ? "aspect-[21/9]" : "aspect-[4/5]"} bg-secondary overflow-hidden mb-4`}>
                       <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                     </div>
                     <div className="font-display font-medium text-[18px] text-ink leading-tight mb-1">{w.title}</div>
