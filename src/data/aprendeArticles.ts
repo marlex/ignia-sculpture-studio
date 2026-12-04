@@ -450,7 +450,7 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
     fecha: "2026-07-10",
     autor: "Ignia Editorial",
     featuredWorks: ["vertigo"],
-    featuredArtists: ["Jaume Plensa", "Diego Lara", "Cristina Iglesias"],
+    featuredArtists: ["Jaume Plensa", "Cristina Iglesias"],
     es: {
       tag: "Maestros de la escultura",
       titulo: "Eduardo Chillida: el escultor que dio forma al vacío",
@@ -551,7 +551,7 @@ export const APRENDE_ARTICLES: AprendeArticle[] = [
     fecha: "2026-10-09",
     autor: "Ignia Institution",
     featuredWorks: [],
-    featuredArtists: ["Pablo Reyes", "Alba Costa", "Inés Ferrer"],
+    featuredArtists: ["Alba Costa", "Inés Ferrer"],
     es: {
       tag: "Escultores que debes conocer",
       titulo: "Jaume Plensa: el rostro como lugar",

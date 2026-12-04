@@ -9,7 +9,6 @@ import susana from "@/assets/artist-susana-solano-real.jpg";
 import adaRetrato from "@/assets/ada-la-cadena-retrato-2.png";
 import helenaPortrait from "@/assets/artist-helena-vazquez.jpg";
 import luciaPortrait from "@/assets/artist-lucia-pardo-new.jpg";
-import pabloPortrait from "@/assets/artist-pablo-reyes-new.jpg";
 import tomasPortrait from "@/assets/artist-tomas-vigo.jpg";
 import { useLang } from "@/i18n/LanguageContext";
 import { getWorksForArtist } from "@/lib/artistMaterials";
@@ -60,12 +59,6 @@ export const BIOS: Record<string, Bio> = {
     bioEn: "Valencia, Spain. Marble and fold. Treats stone like fabric: folds, creases and tensions that humanise the mineral block.\n\nShe spends weeks roughing out a single block before the first fold appears. She works without assistants, convinced that stone only yields its shape to those who carve it with their own hands.",
     espEs: "Mármol y pliegue", espEn: "Marble and fold",
   },
-  "diego-lara": {
-    nombre: "Diego Lara",
-    bioEs: "Sevilla, España. Acero corten y vidrio rojo. Investiga la oxidación natural y la luz contenida como materiales escultóricos.\n\nDeja que el acero corten se oxide a la intemperie durante meses antes de intervenirlo, y funde el vidrio rojo en pequeñas series en un horno propio junto al taller.",
-    bioEn: "Seville, Spain. Corten steel and red glass. Investigates natural oxidation and contained light as sculptural materials.\n\nHe lets the corten steel rust outdoors for months before working it, and casts the red glass in small batches in his own furnace next to the studio.",
-    espEs: "Acero corten y vidrio", espEn: "Corten steel and glass",
-  },
   "sofia-mendez": {
     nombre: "Sofía Méndez",
     bioEs: "Galicia, España. Piedra tallada y madera. Su obra parte de la raíz y el fragmento orgánico para construir piezas de presencia silenciosa.\n\nRecoge raíces y fragmentos de piedra en los bosques de Galicia antes de llevarlos al taller, respetando la forma original del material en cada pieza terminada.",
@@ -83,12 +76,6 @@ export const BIOS: Record<string, Bio> = {
     bioEs: "Oporto, Portugal. Cerámica esmaltada en series cortas. Su obra explora el origen del volumen a partir del torno y del esmalte mate.\n\nTrabaja en el torno en series cortas de no más de cinco piezas, aplicando el esmalte mate en varias capas finas hasta conseguir una superficie que retiene la luz sin reflejarla.",
     bioEn: "Porto, Portugal. Glazed ceramic in short series. Her work explores the origin of volume through the wheel and matt glaze.\n\nShe works at the wheel in short series of no more than five pieces, applying the matt glaze in several thin layers until the surface holds the light without reflecting it.",
     espEs: "Cerámica esmaltada", espEn: "Glazed ceramic",
-  },
-  "pablo-reyes": {
-    nombre: "Pablo Reyes", retrato: pabloPortrait,
-    bioEs: "Madrid, España. Bronce figurativo estilizado. Trabaja la figura alargada como eco humano: piezas verticales y silenciosas.\n\nEstira la figura humana hasta el límite de la proporción clásica, buscando una verticalidad silenciosa que recuerde más a una pausa que a un gesto.",
-    bioEn: "Madrid, Spain. Stylised figurative bronze. Works the elongated figure as a human echo: vertical, quiet pieces.\n\nHe stretches the human figure to the edge of classical proportion, searching for a quiet verticality that recalls a pause more than a gesture.",
-    espEs: "Bronce estilizado", espEn: "Stylised bronze",
   },
   "ines-ferrer": {
     nombre: "Inés Ferrer",
@@ -108,12 +95,6 @@ export const BIOS: Record<string, Bio> = {
     bioEn: "Bilbao, Spain. Polished steel in annular forms. Investigates the flow of air and gaze through the open circle.\n\nShe hand-polishes the steel into an imperfect mirror that slightly distorts its surroundings, inviting the viewer to walk around the piece to complete its circular form.",
     espEs: "Acero pulido", espEn: "Polished steel",
   },
-  "camila-soler": {
-    nombre: "Camila Soler",
-    bioEs: "Buenos Aires, Argentina. Bronce y latón en órbitas suspendidas. Combina astronomía y oficio metalúrgico en piezas de mediana escala.\n\nCombina el bronce y el latón en estructuras suspendidas que recuerdan órbitas planetarias, soldando cada pieza a mano en su taller de Buenos Aires.",
-    bioEn: "Buenos Aires, Argentina. Bronze and brass in suspended orbits. Combines astronomy and metalwork in mid-scale pieces.\n\nShe combines bronze and brass in suspended structures that recall planetary orbits, hand-welding every piece in her Buenos Aires studio.",
-    espEs: "Bronce y latón", espEn: "Bronze and brass",
-  },
   "mateo-rivas": {
     nombre: "Mateo Rivas",
     bioEs: "Quito, Ecuador. Piedra verde tallada en formas mínimas. Su obra reduce el volumen a un mineral esencial, casi arquitectónico.\n\nTalla la piedra verde reduciendo la forma hasta su expresión más mínima, dejando que la superficie pulida revele las vetas naturales del mineral.",
@@ -126,7 +107,7 @@ export const BIOS: Record<string, Bio> = {
 // lose the piece itself in a full-bleed horizontal opener — these get
 // the half-page variant instead. See the build report for how this was
 // determined (same check used for the social-share image crops).
-const HALF_PAGE_SLUGS = new Set(["marcos-iriarte", "alba-costa", "diego-lara", "ines-ferrer", "tomas-vigo"]);
+const HALF_PAGE_SLUGS = new Set(["marcos-iriarte", "alba-costa", "ines-ferrer", "tomas-vigo"]);
 
 // A location prefix like "Toledo, España." sits at the start of each bio.
 const extractLocation = (bioText: string) => {

@@ -11,15 +11,12 @@ const ARTIST_MATERIAL_KEYWORDS: Record<string, string[]> = {
   "carmen-aldea": ["marmol", "marble"],
   "marcos-iriarte": ["bronce", "bronze", "ceramica", "ceramic"],
   "alba-costa": ["marmol", "marble"],
-  "diego-lara": ["acero", "steel", "vidrio", "glass"],
   "sofia-mendez": ["piedra", "stone", "madera", "wood"],
   "ada-la-cadena": ["ceramica", "ceramic"],
   "lucia-pardo": ["ceramica", "ceramic", "gres", "stoneware"],
-  "pablo-reyes": ["bronce", "bronze"],
   "ines-ferrer": ["alabastro", "alabaster"],
   "tomas-vigo": ["vidrio", "glass"],
   "ana-ruiz": ["acero", "steel"],
-  "camila-soler": ["bronce", "bronze", "laton", "brass"],
   "mateo-rivas": ["piedra", "stone", "mineral"],
 };
 

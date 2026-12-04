@@ -3,8 +3,6 @@ import { Logo } from "@/components/ignia/Logo";
 import arco from "@/assets/perfil-escultura-arco.jpg";
 import memoria from "@/assets/perfil-escultura-memoria.jpg";
 import nexo from "@/assets/perfil-escultura-nexo.jpg";
-import latido from "@/assets/perfil-escultura-latido.jpg";
-import orbita from "@/assets/perfil-escultura-orbita.jpg";
 import mineral from "@/assets/perfil-escultura-mineral.jpg";
 import respiro from "@/assets/perfil-escultura-respiro.jpg";
 import { useLang } from "@/i18n/LanguageContext";
@@ -25,8 +23,6 @@ export default function PerfilColeccionista() {
       { slug: "nexo", img: nexo, titulo: "Nexo", artista: "Ana Ruiz" },
     ],
     recomendados: [
-      { slug: "latido", img: latido, titulo: "Latido", artista: "Diego Lara" },
-      { slug: "orbita", img: orbita, titulo: "Órbita", artista: "Camila Soler" },
       { slug: "mineral", img: mineral, titulo: "Mineral", artista: "Mateo Rivas" },
       { slug: "respiro", img: respiro, titulo: "Respiro", artista: "Helena Vázquez" },
     ],
@@ -42,8 +38,6 @@ export default function PerfilColeccionista() {
       { slug: "nexo", img: nexo, titulo: "Nexus", artista: "Ana Ruiz" },
     ],
     recomendados: [
-      { slug: "latido", img: latido, titulo: "Heartbeat", artista: "Diego Lara" },
-      { slug: "orbita", img: orbita, titulo: "Orbit", artista: "Camila Soler" },
       { slug: "mineral", img: mineral, titulo: "Mineral", artista: "Mateo Rivas" },
       { slug: "respiro", img: respiro, titulo: "Breath", artista: "Helena Vázquez" },
     ],
