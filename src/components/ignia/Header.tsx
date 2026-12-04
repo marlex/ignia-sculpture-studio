@@ -36,10 +36,11 @@ const NAV_RIGHT: Record<"es" | "en", NavItem[]> = {
   ],
 };
 
-// Full nav order for mobile drawer (left + right)
+// Full nav order for mobile drawer: Sculptures always first, then the
+// rest of the left nav, then the remaining right-nav items.
 const NAV_ALL: Record<"es" | "en", NavItem[]> = {
-  es: [...NAV_LEFT.es, ...NAV_RIGHT.es],
-  en: [...NAV_LEFT.en, ...NAV_RIGHT.en],
+  es: [NAV_RIGHT.es[0], ...NAV_LEFT.es, ...NAV_RIGHT.es.slice(1)],
+  en: [NAV_RIGHT.en[0], ...NAV_LEFT.en, ...NAV_RIGHT.en.slice(1)],
 };
 
 export const Header = ({ theme = "dark" }: { theme?: "dark" | "light" }) => {
