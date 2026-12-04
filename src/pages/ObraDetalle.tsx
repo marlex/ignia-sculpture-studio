@@ -668,6 +668,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
           ? (firstDot > 0 && firstDot < 60 ? bioText.slice(0, firstDot) : "")
           : (dbProfile?.origin || "");
         const rest = bio && location ? bioText.slice(firstDot + 2) : bioText;
+        const short = rest.length > 260 ? rest.slice(0, 260).trimEnd().replace(/[.,;:]?$/, "") + "…" : rest;
         const portrait = bio?.retrato || dbProfile?.avatar_url || undefined;
         const initialsArr = o.artist.split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase() || "");
         const female = /a$/i.test(o.artist.split(/\s+/)[0] || "");
@@ -716,7 +717,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                   <h2 className="font-display font-medium text-[clamp(32px,4vw,52px)] tracking-[-0.02em] text-ink leading-[1.05] mb-2">{o.artist}</h2>
                 </Link>
                 {location && <div className="font-body text-[13px] uppercase tracking-[0.14em] text-muted-line mb-6">{location}</div>}
-                {rest && <p className="font-body text-[17px] font-normal text-gray leading-relaxed max-w-[620px] mb-8">{rest}</p>}
+                {short && <p className="font-body text-[17px] font-normal text-gray leading-relaxed max-w-[620px] mb-8">{short}</p>}
                 <Link to={`/perfil/escultor/${slug}`} className="link-arrow">{viewProfile}</Link>
               </div>
             </div>
