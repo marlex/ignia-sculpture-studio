@@ -26,6 +26,12 @@ const OUTLINE_BTN_DARK: React.CSSProperties = {
   textDecoration: "none",
 };
 
+const OUTLINE_BTN_LIGHT: React.CSSProperties = {
+  ...OUTLINE_BTN_DARK,
+  color: "#FFFFFF",
+  border: "1px solid #FFFFFF",
+};
+
 const hoverIn = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.opacity = "0.65"; };
 const hoverOut = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.opacity = "1"; };
 
@@ -265,7 +271,7 @@ const Guidance = () => {
       <section style={{ padding: "120px 24px", background: "#FFFFFF" }}>
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <h2 style={{ ...H2_STYLE, marginBottom: 56, textAlign: "center" }}>{t.benefitsTitle}</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 48 }}>
+          <div className="guidance-benefits" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", columnGap: 64, rowGap: 48 }}>
             {t.benefits.map((b, i) => (
               <div key={i}>
                 <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, lineHeight: 1.2, margin: "0 0 12px" }}>
@@ -280,18 +286,19 @@ const Guidance = () => {
         </div>
       </section>
 
-      {/* 4c. RESERVA UNA SESIÓN — la acción principal */}
-      <section style={{ padding: "0 24px 120px", background: "#FFFFFF" }}>
+      {/* 4c. RESERVA UNA SESIÓN — la acción principal, dark mode para contraste */}
+      <section style={{ padding: "120px 24px", background: "#0a0a0a" }}>
         <div style={{ maxWidth: 780, margin: "0 auto" }}>
-          <h2 style={{ ...H2_STYLE, marginBottom: 12, textAlign: "center" }}>{t.bookTitle}</h2>
-          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 16, lineHeight: 1.6, textAlign: "center", margin: "0 0 48px" }}>
+          <h2 style={{ ...H2_STYLE, color: "#FFFFFF", marginBottom: 12, textAlign: "center" }}>{t.bookTitle}</h2>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "rgba(255,255,255,0.65)", fontSize: 16, lineHeight: 1.6, textAlign: "center", margin: "0 0 48px" }}>
             {t.bookSubtitle}
           </p>
-          <div style={{ border: "1px solid #E5E5E5", padding: "36px 32px", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
+          <div style={{ border: "1px solid rgba(255,255,255,0.2)", padding: "36px 32px", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
             <div
               style={{
                 width: 84, height: 84, flexShrink: 0, position: "relative", overflow: "hidden",
-                background: "linear-gradient(145deg, #1f1f1f 0%, #0a0a0a 55%, #000000 100%)",
+                background: "linear-gradient(145deg, #3a3a38 0%, #19191a 55%, #000000 100%)",
+                boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.12)",
               }}
             >
               <span style={{
@@ -303,23 +310,23 @@ const Guidance = () => {
               </span>
             </div>
             <div style={{ flex: "1 1 280px", minWidth: 220 }}>
-              <div style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, marginBottom: 4 }}>
+              <div style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#FFFFFF", fontSize: 22, marginBottom: 4 }}>
                 Mariana Bolívar
               </div>
-              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: "#666", marginBottom: 10 }}>
+              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginBottom: 10 }}>
                 {t.advisorSpecialty}
               </div>
-              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "rgba(255,255,255,0.65)", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                 {t.advisorBio}
               </p>
             </div>
             <div style={{ textAlign: "right", flexShrink: 0 }}>
-              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 500, fontSize: 20, color: "#121212" }}>150€</div>
-              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, color: "#666", marginBottom: 14 }}>{t.sessionDuration}</div>
+              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 500, fontSize: 20, color: "#FFFFFF" }}>150€</div>
+              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, color: "rgba(255,255,255,0.55)", marginBottom: 14 }}>{t.sessionDuration}</div>
               <button
                 type="button"
                 onClick={() => setBookOpen(true)}
-                style={OUTLINE_BTN_DARK}
+                style={OUTLINE_BTN_LIGHT}
                 onMouseEnter={hoverIn}
                 onMouseLeave={hoverOut}
               >
@@ -327,7 +334,7 @@ const Guidance = () => {
               </button>
             </div>
           </div>
-          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#999", fontSize: 13, textAlign: "center", marginTop: 20 }}>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "rgba(255,255,255,0.45)", fontSize: 13, textAlign: "center", marginTop: 20 }}>
             {t.morAdvisorsSoon}
           </p>
         </div>
@@ -384,6 +391,7 @@ const Guidance = () => {
       <style>{`
         @media (max-width: 768px) {
           .guidance-diptych { grid-template-columns: 1fr !important; grid-template-rows: 1fr 1fr !important; }
+          .guidance-benefits { grid-template-columns: 1fr !important; }
         }
         a:focus-visible,
         button:focus-visible {
