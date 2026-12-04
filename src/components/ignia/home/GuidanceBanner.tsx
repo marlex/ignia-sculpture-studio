@@ -23,7 +23,7 @@ const OUTLINE_BTN_LIGHT: React.CSSProperties = {
 const hoverIn = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.opacity = "0.65"; };
 const hoverOut = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.opacity = "1"; };
 
-export const GuidanceBanner = () => {
+export const GuidanceBanner = ({ height }: { height?: number }) => {
   const lang = useLang();
   const t = lang === "es" ? {
     title: "Guidance",
@@ -36,7 +36,7 @@ export const GuidanceBanner = () => {
   };
 
   return (
-    <section style={{ position: "relative", width: "100%", minHeight: 420, height: "60vh", overflow: "hidden", background: "#121212" }}>
+    <section style={{ position: "relative", width: "100%", minHeight: 420, height: height ? `${height}px` : "60vh", overflow: "hidden", background: "#121212" }}>
       <div
         style={{
           position: "absolute",

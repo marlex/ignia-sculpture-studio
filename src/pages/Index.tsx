@@ -1,4 +1,4 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Header } from "@/components/ignia/Header";
 import { Coleccion } from "@/components/ignia/Coleccion";
 import { Artistas } from "@/components/ignia/Artistas";
@@ -73,7 +73,20 @@ const Index = () => {
   }, []);
 
   const fadeTicker = useFadeUp<HTMLDivElement>();
-  
+
+  // Guidance's banner (home only) matches the Galleries banner's height —
+  // Galleries grows with its own content, so we measure it live instead of
+  // guessing a fixed px value that would drift whenever that copy changes.
+  const galleriesRef = useRef<HTMLDivElement>(null);
+  const [galleriesHeight, setGalleriesHeight] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    const el = galleriesRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setGalleriesHeight(entry.contentRect.height));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const fadeCol = useFadeUp<HTMLDivElement>();
   const fadeArt = useFadeUp<HTMLDivElement>();
   const fadeReviews = useFadeUp<HTMLDivElement>();
@@ -96,13 +109,15 @@ const Index = () => {
       <div ref={fadeArt}>
         <Artistas showHeader />
       </div>
-      <GalleriesBanner />
+      <div ref={galleriesRef}>
+        <GalleriesBanner />
+      </div>
       <SectionSeparator title={t.s2.title} subtitle={t.s2.subtitle} cta={t.s2.cta} />
       <Colectores />
       <div ref={fadeReviews}>
         <Reviews />
       </div>
-      <GuidanceBanner />
+      <GuidanceBanner height={galleriesHeight} />
       <Aprende limit={2} />
       <SectionSeparator title={t.s3.title} subtitle={t.s3.subtitle} cta={t.s3.cta} />
       <Footer />
