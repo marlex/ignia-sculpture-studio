@@ -26,12 +26,6 @@ const OUTLINE_BTN_DARK: React.CSSProperties = {
   textDecoration: "none",
 };
 
-const OUTLINE_BTN_LIGHT: React.CSSProperties = {
-  ...OUTLINE_BTN_DARK,
-  color: "#FFFFFF",
-  border: "1px solid #FFFFFF",
-};
-
 const hoverIn = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.opacity = "0.65"; };
 const hoverOut = (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.opacity = "1"; };
 
@@ -55,24 +49,13 @@ const BODY_STYLE: React.CSSProperties = {
 
 const Guidance = () => {
   const lang = useLang();
-
   const [bookOpen, setBookOpen] = useState(false);
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const t = lang === "es" ? {
     title: "Guidance.",
-    subtitle: "Ignia le da a la escultura el lugar que se merece. Guidance pone esa excelencia al alcance de todos: curadores y advisors, cerca de escultores y coleccionistas.",
+    subtitle: "Un ojo experto sobre tu obra, antes de vender, comprar o decidir cuánto vale: sesiones privadas con curadores y advisors de Ignia.",
     whyTitle: "Por qué existe Guidance",
-    whyBody: "Comprar escultura pide un ojo entrenado: el material cambia el precio, la técnica cambia el valor, y la procedencia (quién la hizo, dónde ha estado) puede cambiarlo todo. Guidance pone esa misma lectura experta al alcance de cualquier escultor o coleccionista, con el rigor de una institución y\u00A0la\u00A0cercanía\u00A0de\u00A0un\u00A0aliado.",
-    curatorsTitle: "Curadores",
-    curatorsBody: "Antes de vender, antes de comprar, antes de decidir si una pieza vale lo que pide: un curador de Ignia la mira con el mismo criterio que aplicaría en una institución, y te dice exactamente qué ve.",
-    curatorsCta: "Explorar Curadores →",
-    advisorsTitle: "Advisors",
-    advisorsBody: "El mercado de la escultura premia a quien sabe leerlo: pocas piezas comparables, mucho peso en el ojo de quien lo conoce. Un advisor de Ignia te da esa lectura antes de comprometer tu dinero.",
-    advisorsCta: "Explorar Advisors →",
+    whyBody: "Comprar o vender escultura pide un ojo entrenado: el material cambia el precio, la técnica cambia el valor, y la procedencia (quién la hizo, dónde ha estado) puede cambiarlo todo. Guidance pone esa misma lectura experta al alcance de cualquier escultor o coleccionista, con el rigor de una institución y la cercanía de un aliado.",
     bookTitle: "Reserva una sesión",
     bookSubtitle: "Ya puedes reservar con nuestra primera advisor mientras incorporamos al resto.",
     advisorBio: "Fundadora de Ignia. Criterio curatorial y de mercado de escultura, de primera mano.",
@@ -83,33 +66,19 @@ const Guidance = () => {
     wallStatement: "Ojos expertos sobre tu obra.",
     howTitle: "Cómo funciona",
     steps: [
-      { label: "Paso 1", desc: "Explora perfiles." },
-      { label: "Paso 2", desc: "Reserva una sesión privada." },
-      { label: "Paso 3", desc: "O únete al foro, gratis, siempre." },
+      { label: "Paso 1", desc: "Elige tu sesión y reserva." },
+      { label: "Paso 2", desc: "Confirmamos fecha, hora y pago contigo." },
+      { label: "Paso 3", desc: "Tienes tu lectura experta, en privado." },
     ],
-    trustBody: "Curadores y advisors son aliados de Ignia. Los conocemos de cerca: su trayectoria, su forma de trabajar, el cuidado que ponen en cada pieza, y en ellos delegamos algo tan valioso como la confianza de nuestros artistas y coleccionistas.",
-    openTitle: "Solicitudes abiertas",
-    openCta: "Aplica ahora.",
-    applyCurator: "Aplicar como Curador",
-    applyAdvisor: "Aplicar como Advisor",
-    emailTitle: "Sé el primero en saber cuándo lanza Guidance",
-    emailLabel: "Email",
-    emailPlaceholder: "tu@email.com",
-    emailSubmit: "Suscribirse →",
-    emailOk: "Gracias. Te avisamos en cuanto esté listo.",
-    sending: "Enviando…",
-    errMsg: "Hubo un error al enviar. Inténtalo de nuevo.",
+    recruitTitle: "¿Eres curador/a o advisor?",
+    recruitBody: "Buscamos aliados con criterio de institución: su trayectoria, su forma de trabajar, el cuidado que ponen en cada pieza.",
+    applyCurator: "Aplicar como Curador →",
+    applyAdvisor: "Aplicar como Advisor →",
   } : {
     title: "Guidance.",
-    subtitle: "Ignia gives sculpture the place it deserves. Guidance brings that excellence within everyone's reach: curators and advisors, close to sculptors and collectors.",
+    subtitle: "An expert eye on your work, before you sell, buy, or decide what it's worth: private sessions with Ignia curators and advisors.",
     whyTitle: "Why Guidance exists",
-    whyBody: "Buying sculpture demands a trained eye: material changes the price, technique changes the value, and provenance (who made it, where it has been) can change everything. Guidance puts that same expert reading within reach of any sculptor or collector, with the rigor of an institution and\u00A0the\u00A0closeness\u00A0of\u00A0an\u00A0ally.",
-    curatorsTitle: "Curators",
-    curatorsBody: "Before selling, before buying, before deciding if a piece is worth what it asks: an Ignia curator looks at it with the same criteria they would apply in an institution, and tells you exactly what they see.",
-    curatorsCta: "Explore Curators →",
-    advisorsTitle: "Advisors",
-    advisorsBody: "The sculpture market rewards those who know how to read it: few comparable pieces, a lot of weight in the eye of those who know it. An Ignia advisor gives you that reading before you commit your money.",
-    advisorsCta: "Explore Advisors →",
+    whyBody: "Buying or selling sculpture demands a trained eye: material changes the price, technique changes the value, and provenance (who made it, where it has been) can change everything. Guidance puts that same expert reading within reach of any sculptor or collector, with the rigor of an institution and the closeness of an ally.",
     bookTitle: "Book a session",
     bookSubtitle: "You can already book with our first advisor while we bring on more.",
     advisorBio: "Ignia's founder. Firsthand curatorial judgement and sculpture-market experience.",
@@ -120,72 +89,21 @@ const Guidance = () => {
     wallStatement: "Expert eyes on your work.",
     howTitle: "How it works",
     steps: [
-      { label: "Step 1", desc: "Browse profiles." },
-      { label: "Step 2", desc: "Book a private session." },
-      { label: "Step 3", desc: "Or join the forum, free, always." },
+      { label: "Step 1", desc: "Choose your session and book it." },
+      { label: "Step 2", desc: "We confirm date, time and payment with you." },
+      { label: "Step 3", desc: "You get your expert read, in private." },
     ],
-    trustBody: "Curators and advisors are Ignia allies. We know them closely: their trajectory, their way of working, the care they put into each piece, and in them we delegate something as valuable as the trust of our artists and collectors.",
-    openTitle: "Applications open",
-    openCta: "Apply now.",
-    applyCurator: "Apply as Curator",
-    applyAdvisor: "Apply as Advisor",
-    emailTitle: "Be the first to know when Guidance launches",
-    emailLabel: "Email",
-    emailPlaceholder: "you@email.com",
-    emailSubmit: "Subscribe →",
-    emailOk: "Thank you. We'll let you know as soon as it's ready.",
-    sending: "Sending…",
-    errMsg: "There was an error sending. Please try again.",
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true); setError(null);
-    try {
-      const res = await fetch("https://formspree.io/f/xgobbeyp", {
-        method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({
-          profile_type: "Guidance subscriber",
-          source: "guidance",
-          email,
-        }),
-      });
-      if (res.ok) setSubmitted(true);
-      else { const j = await res.json().catch(() => ({})); setError(j.error || t.errMsg); }
-    } catch { setError(t.errMsg); }
-    finally { setLoading(false); }
-  };
-
-  const inputStyle: React.CSSProperties = {
-    width: "100%",
-    background: "transparent",
-    border: "none",
-    borderBottom: "1px solid #121212",
-    outline: "none",
-    fontFamily: "Hanken Grotesk, sans-serif",
-    fontWeight: 400,
-    color: "#121212",
-    fontSize: 16,
-    padding: "0 0 8px",
-    borderRadius: 0,
-  };
-  const labelStyle: React.CSSProperties = {
-    display: "block",
-    fontFamily: "Hanken Grotesk, sans-serif",
-    fontWeight: 400,
-    textTransform: "uppercase",
-    letterSpacing: "0.14em",
-    fontSize: 14,
-    color: "#121212",
-    marginBottom: 12,
+    recruitTitle: "Are you a curator or advisor?",
+    recruitBody: "We're looking for allies with institutional-level judgement: their trajectory, their way of working, the care they put into each piece.",
+    applyCurator: "Apply as Curator →",
+    applyAdvisor: "Apply as Advisor →",
   };
 
   return (
     <div style={{ background: "#FFFFFF" }}>
       <Seo
-        title={lang === "es" ? "Guidance, Curadores y advisors para escultores y coleccionistas | Ignia Institution" : "Guidance, Curators and advisors for sculptors and collectors | Ignia Institution"}
-        description={lang === "es" ? "Accede a curadores y art advisors de confianza en Ignia: sesiones privadas, foro abierto y sin exclusividad institucional." : "Access trusted curators and art advisors at Ignia: private sessions, open forum, no institutional exclusivity."}
+        title={lang === "es" ? "Guidance, sesiones privadas con curadores y advisors | Ignia Institution" : "Guidance, private sessions with curators and advisors | Ignia Institution"}
+        description={lang === "es" ? "Reserva una sesión privada con un curador o advisor de Ignia antes de vender, comprar o fijar el precio de una escultura." : "Book a private session with an Ignia curator or advisor before you sell, buy, or price a sculpture."}
         path="/guidance"
       />
       <Header />
@@ -289,7 +207,7 @@ const Guidance = () => {
         </div>
       </section>
 
-      {/* 1b. POR QUÉ EXISTE GUIDANCE */}
+      {/* 2. POR QUÉ EXISTE GUIDANCE */}
       <section style={{ padding: "120px 24px", background: "#f5f5f5" }}>
         <div style={{ maxWidth: 780, margin: "0 auto" }}>
           <h2 style={{ ...H2_STYLE, marginBottom: 28 }}>{t.whyTitle}</h2>
@@ -297,43 +215,8 @@ const Guidance = () => {
         </div>
       </section>
 
-      {/* 2. DOS COLUMNAS: CURATORS / ADVISORS */}
+      {/* 3. RESERVA UNA SESIÓN — la acción principal */}
       <section style={{ padding: "120px 24px", background: "#FFFFFF" }}>
-        <div
-          className="guidance-paths"
-          style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "start" }}
-        >
-          <div style={{ textAlign: "center" }}>
-            <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 32, lineHeight: 1.15, margin: 0 }}>
-              {t.curatorsTitle}
-            </h3>
-            <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666666", fontSize: 16, lineHeight: 1.7, margin: "16px 0 0" }}>
-              {t.curatorsBody}
-            </p>
-            <div style={{ marginTop: 32 }}>
-              <Link to="/join/curadores" style={OUTLINE_BTN_DARK} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-                {t.curatorsCta}
-              </Link>
-            </div>
-          </div>
-          <div style={{ textAlign: "center" }}>
-            <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 32, lineHeight: 1.15, margin: 0 }}>
-              {t.advisorsTitle}
-            </h3>
-            <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666666", fontSize: 16, lineHeight: 1.7, margin: "16px 0 0" }}>
-              {t.advisorsBody}
-            </p>
-            <div style={{ marginTop: 32 }}>
-              <Link to="/join/advisors" style={OUTLINE_BTN_DARK} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-                {t.advisorsCta}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2b. RESERVA UNA SESIÓN */}
-      <section style={{ padding: "0 24px 120px", background: "#FFFFFF" }}>
         <div style={{ maxWidth: 780, margin: "0 auto" }}>
           <h2 style={{ ...H2_STYLE, marginBottom: 12, textAlign: "center" }}>{t.bookTitle}</h2>
           <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 16, lineHeight: 1.6, textAlign: "center", margin: "0 0 48px" }}>
@@ -391,7 +274,7 @@ const Guidance = () => {
         advisor={{ name: "Mariana Bolívar", specialty: t.advisorSpecialty, price: "150€", duration: t.sessionDuration }}
       />
 
-      {/* 3. BLOQUE TIPOGRÁFICO A SANGRE */}
+      {/* 4. BLOQUE TIPOGRÁFICO A SANGRE */}
       <section
         style={{
           background: "#121212",
@@ -423,7 +306,7 @@ const Guidance = () => {
         </h2>
       </section>
 
-      {/* 4. HOW IT WORKS, 3 PASOS */}
+      {/* 5. HOW IT WORKS, centrado en reservar */}
       <section style={{ padding: "120px 24px", background: "#FAFAFA" }}>
         <div style={{ maxWidth: 780, margin: "0 auto" }}>
           <h2 style={{ ...H2_STYLE, marginBottom: 56, textAlign: "center" }}>{t.howTitle}</h2>
@@ -440,104 +323,34 @@ const Guidance = () => {
         </div>
       </section>
 
-      {/* 5. APPLICATIONS OPEN, BLOQUE NEGRO */}
-      <section
-        style={{
-          background: "#0a0a0a",
-          padding: "180px 40px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          gap: 32,
-          minHeight: "60vh",
-        }}
-      >
-        <h2
-          style={{
-            fontFamily: "'Albert Sans', sans-serif",
-            fontWeight: 300,
-            fontSize: "clamp(36px, 4.5vw, 56px)",
-            color: "rgba(255,255,255,0.92)",
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-            margin: 0,
-            maxWidth: 900,
-          }}
-        >
-          {t.openTitle}
-        </h2>
-        <p
-          style={{
-            fontFamily: "Hanken Grotesk, sans-serif",
-            fontWeight: 400,
-            fontSize: 16,
-            color: "rgba(255,255,255,0.70)",
-            lineHeight: 1.7,
-            maxWidth: 640,
-            margin: 0,
-          }}
-        >
-          {t.trustBody}
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center", marginTop: 16 }}>
-          <Link to="/join/curadores" style={OUTLINE_BTN_LIGHT} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-            {t.applyCurator}
-          </Link>
-          <Link to="/join/advisors" style={OUTLINE_BTN_LIGHT} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-            {t.applyAdvisor}
-          </Link>
+      {/* 6. RECLUTAMIENTO DE CURADORES/ADVISORS, discreto, al final */}
+      <section style={{ padding: "80px 24px", background: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}>
+        <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
+          <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 24, margin: "0 0 12px" }}>
+            {t.recruitTitle}
+          </h3>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 15, lineHeight: 1.6, margin: "0 0 28px" }}>
+            {t.recruitBody}
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
+            <Link to="/join/curadores" style={OUTLINE_BTN_DARK} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+              {t.applyCurator}
+            </Link>
+            <Link to="/join/advisors" style={OUTLINE_BTN_DARK} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+              {t.applyAdvisor}
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* CROSS-SELL */}
       <CrossSellBlock exclude={["curators", "advisors"]} />
 
-      {/* 6. EMAIL FORM */}
-      <section style={{ padding: "120px 24px", background: "#f5f5f5" }}>
-        <div style={{ maxWidth: 480, margin: "0 auto" }}>
-          <h2 style={{ ...H2_STYLE, marginBottom: 48, textAlign: "center" }}>{t.emailTitle}</h2>
-          {submitted ? (
-            <div style={{ textAlign: "center" }}>
-              <p style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 24, marginBottom: 12 }}>
-                {t.emailOk}
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit}>
-              <div style={{ marginBottom: 40 }}>
-                <label style={labelStyle} htmlFor="guidance-email">{t.emailLabel}</label>
-                <input
-                  id="guidance-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  placeholder={t.emailPlaceholder}
-                  onChange={(e) => setEmail(e.target.value)}
-                  style={inputStyle}
-                />
-              </div>
-              {error && (
-                <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#B00020", fontSize: 14, marginBottom: 16 }}>{error}</p>
-              )}
-              <div style={{ textAlign: "center" }}>
-                <button type="submit" disabled={loading} style={{ ...OUTLINE_BTN_DARK, opacity: loading ? 0.5 : 1 }} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
-                  {loading ? t.sending : t.emailSubmit}
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
-      </section>
-
       <Footer />
 
       <style>{`
         @media (max-width: 768px) {
           .guidance-diptych { grid-template-columns: 1fr !important; grid-template-rows: 1fr 1fr !important; }
-          .guidance-paths { grid-template-columns: 1fr !important; gap: 64px !important; }
         }
         a:focus-visible,
         button:focus-visible {
