@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Header } from "@/components/ignia/Header";
-import { Footer } from "@/components/ignia/Footer";
+import { AppBrand } from "@/components/ignia/AppBrand";
 import { useLang } from "@/i18n/LanguageContext";
 import { useAuth } from "@/auth/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -60,6 +59,7 @@ export default function PerfilArtista() {
         savedTitle: "Perfil guardado.",
         savedMsg: "Ya puedes publicar tu primera obra.",
         goPublish: "Publicar una obra",
+        backToDashboard: "Volver a mi panel",
         errMsg: "Hubo un error al guardar. Inténtalo de nuevo.",
         help: "¿Tienes dudas? Escríbenos a",
       }
@@ -76,6 +76,7 @@ export default function PerfilArtista() {
         savedTitle: "Profile saved.",
         savedMsg: "You can now publish your first work.",
         goPublish: "Publish a work",
+        backToDashboard: "Back to my dashboard",
         errMsg: "There was an error saving. Please try again.",
         help: "Questions? Write to us at",
       };
@@ -133,11 +134,21 @@ export default function PerfilArtista() {
   if (authLoading || !user || profile?.role !== "artist") return null;
 
   return (
-    <div style={{ background: "#FFFFFF", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <div style={{ background: "#FFFFFF", minHeight: "100vh" }}>
       <Seo title={"Artist Profile | Ignia Institution"} description={"Complete your Ignia Institution artist profile."} path="/perfil-artista" />
-      <Header theme="light" />
-      <main style={{ flex: 1, paddingTop: 140 }}>
-        <section style={{ maxWidth: 460, margin: "0 auto", padding: "64px 24px 160px" }}>
+      <header style={{ borderBottom: "1px solid #E5E5E5", padding: "20px 40px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <AppBrand to="/dashboard" label="My Studio" />
+        <button
+          type="button"
+          onClick={() => navigate("/dashboard")}
+          aria-label="Cerrar"
+          style={{ background: "none", border: "none", cursor: "pointer", color: "#121212", fontSize: 24, lineHeight: 1, padding: 4 }}
+        >
+          ✕
+        </button>
+      </header>
+      <main>
+        <section style={{ maxWidth: 460, margin: "0 auto", padding: "80px 24px 120px" }}>
           <div style={{ textAlign: "center" }}>
             <h1 style={{
               fontFamily: "'Albert Sans', sans-serif",
@@ -183,6 +194,23 @@ export default function PerfilArtista() {
               >
                 {t.goPublish}
               </button>
+              <div style={{ marginTop: 20 }}>
+                <button
+                  onClick={() => navigate("/dashboard")}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    fontFamily: "Hanken Grotesk, sans-serif",
+                    fontWeight: 400,
+                    fontSize: 14,
+                    color: "#666666",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {t.backToDashboard}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
@@ -255,7 +283,6 @@ export default function PerfilArtista() {
           )}
         </section>
       </main>
-      <Footer />
     </div>
   );
 }
