@@ -326,10 +326,10 @@ const Guidance = () => {
       {/* 6. RECLUTAMIENTO DE CURADORES/ADVISORS, discreto, al final */}
       <section style={{ padding: "80px 24px", background: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}>
         <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
-          <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 24, margin: "0 0 12px" }}>
+          <h2 style={{ ...H2_STYLE, marginBottom: 20 }}>
             {t.recruitTitle}
-          </h3>
-          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 15, lineHeight: 1.6, margin: "0 0 28px" }}>
+          </h2>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 16, lineHeight: 1.6, margin: "0 0 28px" }}>
             {t.recruitBody}
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
