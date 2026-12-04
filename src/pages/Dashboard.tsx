@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AppBrand } from "@/components/ignia/AppBrand";
 import { AppSidebar } from "@/components/ignia/AppSidebar";
 import { AppAccountMenu } from "@/components/ignia/AppAccountMenu";
+import { SupportModal } from "@/components/ignia/SupportModal";
 import { useSetLang, type Lang } from "@/i18n/LanguageContext";
 
 const NAV = ["Resumen", "Mis obras", "Analíticas", "Configuración"];
@@ -61,6 +62,7 @@ export default function Dashboard() {
   const [savingLang, setSavingLang] = useState(false);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(null);
+  const [supportOpen, setSupportOpen] = useState(false);
 
   const runConfirmedAction = async () => {
     if (!confirmAction) return;
@@ -146,7 +148,10 @@ export default function Dashboard() {
 
       <div style={{ display: "grid", gridTemplateColumns: "220px 1fr", minHeight: "calc(100vh - 65px)" }}>
         <AppSidebar
-          items={NAV.map((n, i) => ({ key: n, label: n, active: active === i, onClick: () => setActive(i) }))}
+          items={[
+            ...NAV.map((n, i) => ({ key: n, label: n, active: active === i, onClick: () => setActive(i) })),
+            { key: "support", label: "Soporte", onClick: () => setSupportOpen(true) },
+          ]}
         />
 
         <section style={{ padding: "56px 56px 80px" }}>
@@ -438,6 +443,8 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} />
     </main>
   );
 }

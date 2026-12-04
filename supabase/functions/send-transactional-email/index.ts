@@ -47,6 +47,7 @@ Deno.serve(async (req) => {
   let recipientEmail: string
   let idempotencyKey: string
   let messageId: string
+  let replyTo: string
   let templateData: Record<string, any> = {}
   try {
     const body = await req.json()
@@ -54,6 +55,7 @@ Deno.serve(async (req) => {
     recipientEmail = body.recipientEmail || body.recipient_email
     messageId = crypto.randomUUID()
     idempotencyKey = body.idempotencyKey || body.idempotency_key || messageId
+    replyTo = body.replyTo || body.reply_to || 'hello@igniainstitution.com'
     if (body.templateData && typeof body.templateData === 'object') {
       templateData = body.templateData
     }
@@ -302,7 +304,7 @@ Deno.serve(async (req) => {
       message_id: messageId,
       to: effectiveRecipient,
       from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
-      reply_to: 'hello@igniainstitution.com',
+      reply_to: replyTo,
       sender_domain: SENDER_DOMAIN,
       subject: resolvedSubject,
       html,

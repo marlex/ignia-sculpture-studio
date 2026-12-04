@@ -13,5 +13,6 @@ export const ADMIN_SECTIONS: AdminSection[] = [
   { key: "obras", path: "/admin/dashboard/obras", labelEs: "Obras", labelEn: "Artworks" },
   { key: "metricas", path: "/admin/dashboard/metricas", labelEs: "Métricas", labelEn: "Metrics" },
   { key: "emails", path: "/admin/dashboard/emails", labelEs: "Emails", labelEn: "Emails" },
+  { key: "soporte", path: "/admin/dashboard/soporte", labelEs: "Soporte", labelEn: "Support" },
   { key: "configuracion", path: "/admin/dashboard/configuracion", labelEs: "Configuración", labelEn: "Settings" },
 ];
