@@ -55,7 +55,7 @@ const Guidance = () => {
     title: "Guidance.",
     subtitle: "Un ojo experto sobre tu obra, antes de vender, comprar o decidir cuánto vale: sesiones privadas con curadores y advisors de Ignia.",
     whyTitle: "Por qué existe Guidance",
-    whyBody: "Comprar o vender escultura pide un ojo entrenado: el material cambia el precio, la técnica cambia el valor, y la procedencia (quién la hizo, dónde ha estado) puede cambiarlo todo. Guidance pone esa misma lectura experta al alcance de cualquier escultor o coleccionista, con el rigor de una institución y la cercanía de un aliado.",
+    whyBody: "Una decisión mal informada puede costarte miles de euros: el material cambia el precio, la técnica cambia el valor, y la procedencia (quién la hizo, dónde ha estado) puede cambiarlo todo. Antes, ese ojo entrenado solo estaba en los museos y las grandes casas de subastas. Guidance lo pone en una videollamada de 45 minutos, con el rigor de una institución y la cercanía de un aliado que está de tu lado, no del de nadie más.",
     bookTitle: "Reserva una sesión",
     bookSubtitle: "Ya puedes reservar con nuestra primera advisor mientras incorporamos al resto.",
     advisorBio: "Fundadora de Ignia. Criterio curatorial y de mercado de escultura, de primera mano.",
@@ -85,7 +85,7 @@ const Guidance = () => {
     title: "Guidance.",
     subtitle: "An expert eye on your work, before you sell, buy, or decide what it's worth: private sessions with Ignia curators and advisors.",
     whyTitle: "Why Guidance exists",
-    whyBody: "Buying or selling sculpture demands a trained eye: material changes the price, technique changes the value, and provenance (who made it, where it has been) can change everything. Guidance puts that same expert reading within reach of any sculptor or collector, with the rigor of an institution and the closeness of an ally.",
+    whyBody: "A poorly informed decision can cost you thousands of euros: material changes the price, technique changes the value, and provenance (who made it, where it has been) can change everything. That trained eye used to live only in museums and major auction houses. Guidance puts it on a 45-minute call, with the rigor of an institution and the closeness of an ally who is on your side, no one else’s.",
     bookTitle: "Book a session",
     bookSubtitle: "You can already book with our first advisor while we bring on more.",
     advisorBio: "Ignia's founder. Firsthand curatorial judgement and sculpture-market experience.",
@@ -222,15 +222,66 @@ const Guidance = () => {
       </section>
 
       {/* 2. POR QUÉ EXISTE GUIDANCE */}
-      <section style={{ padding: "120px 24px", background: "#f5f5f5" }}>
-        <div style={{ maxWidth: 780, margin: "0 auto" }}>
+      <section style={{ padding: "120px 24px", background: "#FFFFFF" }}>
+        <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center" }}>
           <h2 style={{ ...H2_STYLE, marginBottom: 28 }}>{t.whyTitle}</h2>
-          <p style={{ ...BODY_STYLE, margin: 0 }}>{t.whyBody}</p>
+          <p style={{ ...BODY_STYLE, margin: "0 auto" }}>{t.whyBody}</p>
         </div>
       </section>
 
-      {/* 3. RESERVA UNA SESIÓN — la acción principal */}
+      {/* 4. BLOQUE TIPOGRÁFICO A SANGRE */}
+      <section
+        style={{
+          background: "#121212",
+          width: "100%",
+          overflow: "hidden",
+          padding: "clamp(80px, 14vw, 160px) 0",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <h2
+          style={{
+            fontFamily: "'Albert Sans', sans-serif",
+            fontWeight: 300,
+            color: "#FFFFFF",
+            fontSize: "clamp(42px, 8.5vw, 118px)",
+            lineHeight: 1.0,
+            letterSpacing: "-0.03em",
+            margin: 0,
+            textAlign: "center",
+            padding: "0 24px",
+            textWrap: "balance",
+            overflowWrap: "break-word",
+            maxWidth: "100%",
+          }}
+        >
+          {t.wallStatement}
+        </h2>
+      </section>
+
+      {/* 4b. POR QUÉ GUIDANCE — BENEFICIOS */}
       <section style={{ padding: "120px 24px", background: "#FFFFFF" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <h2 style={{ ...H2_STYLE, marginBottom: 56, textAlign: "center" }}>{t.benefitsTitle}</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 48 }}>
+            {t.benefits.map((b, i) => (
+              <div key={i}>
+                <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, lineHeight: 1.2, margin: "0 0 12px" }}>
+                  {b.t}
+                </h3>
+                <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666666", fontSize: 15, lineHeight: 1.6, margin: 0 }}>
+                  {b.d}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4c. RESERVA UNA SESIÓN — la acción principal */}
+      <section style={{ padding: "0 24px 120px", background: "#FFFFFF" }}>
         <div style={{ maxWidth: 780, margin: "0 auto" }}>
           <h2 style={{ ...H2_STYLE, marginBottom: 12, textAlign: "center" }}>{t.bookTitle}</h2>
           <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 16, lineHeight: 1.6, textAlign: "center", margin: "0 0 48px" }}>
@@ -287,57 +338,6 @@ const Guidance = () => {
         onClose={() => setBookOpen(false)}
         advisor={{ name: "Mariana Bolívar", specialty: t.advisorSpecialty, price: "150€", duration: t.sessionDuration }}
       />
-
-      {/* 4. BLOQUE TIPOGRÁFICO A SANGRE */}
-      <section
-        style={{
-          background: "#121212",
-          width: "100%",
-          overflow: "hidden",
-          padding: "clamp(80px, 14vw, 160px) 0",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <h2
-          style={{
-            fontFamily: "'Albert Sans', sans-serif",
-            fontWeight: 300,
-            color: "#FFFFFF",
-            fontSize: "clamp(42px, 8.5vw, 118px)",
-            lineHeight: 1.0,
-            letterSpacing: "-0.03em",
-            margin: 0,
-            textAlign: "center",
-            padding: "0 24px",
-            textWrap: "balance",
-            overflowWrap: "break-word",
-            maxWidth: "100%",
-          }}
-        >
-          {t.wallStatement}
-        </h2>
-      </section>
-
-      {/* 4b. POR QUÉ GUIDANCE — BENEFICIOS */}
-      <section style={{ padding: "120px 24px", background: "#FFFFFF" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <h2 style={{ ...H2_STYLE, marginBottom: 56, textAlign: "center" }}>{t.benefitsTitle}</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 48 }}>
-            {t.benefits.map((b, i) => (
-              <div key={i}>
-                <h3 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, lineHeight: 1.2, margin: "0 0 12px" }}>
-                  {b.t}
-                </h3>
-                <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, color: "#666666", fontSize: 15, lineHeight: 1.6, margin: 0 }}>
-                  {b.d}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 5. HOW IT WORKS, centrado en reservar */}
       <section style={{ padding: "120px 24px", background: "#FAFAFA" }}>
