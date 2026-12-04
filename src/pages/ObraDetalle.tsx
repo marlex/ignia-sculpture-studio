@@ -648,14 +648,22 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                     <img src={portrait} alt={o.artist} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   ) : (
                     <div
-                      className="w-full h-full flex items-center justify-center font-display font-light text-[clamp(40px,6vw,68px)] tracking-[0.03em]"
-                      style={{
-                        background: "radial-gradient(circle at 32% 28%, #55534c 0%, #1a1a18 68%, #0c0c0b 100%)",
-                        color: "#F2EEE4",
-                        boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.10), inset 0 1px 24px rgba(0,0,0,0.35)",
-                      }}
+                      className="relative w-full h-full"
+                      style={{ background: "radial-gradient(circle at 38% 32%, #1f1f1f 0%, #090909 60%, #000000 100%)" }}
                     >
-                      {initials}
+                      <span
+                        className="absolute inset-0 flex items-center justify-center font-display font-light leading-none select-none"
+                        style={{
+                          fontSize: "clamp(120px, 15vw, 210px)",
+                          letterSpacing: "-0.04em",
+                          color: "#F2EEE4",
+                          transform: "translate(2%, 6%) scale(1.15)",
+                          textShadow: "0 2px 40px rgba(0,0,0,0.5)",
+                        }}
+                      >
+                        {initials}
+                      </span>
+                      <div className="absolute inset-0" style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)" }} />
                     </div>
                   )}
                 </div>
