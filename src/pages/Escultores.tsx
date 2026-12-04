@@ -6,7 +6,6 @@ import { Seo } from "@/components/Seo";
 import { useLang } from "@/i18n/LanguageContext";
 import { getSculptorRoster, artistSlug } from "@/components/ignia/sculptors/roster";
 import { fetchDbSculptorRoster, type DbRosterEntry } from "@/lib/dbArtworks";
-import { SculptorsSlideshow } from "@/components/ignia/sculptors/SculptorsSlideshow";
 import { SculptorsToKnow } from "@/components/ignia/sculptors/SculptorsToKnow";
 
 const EscultoresPage = () => {
@@ -62,9 +61,6 @@ const EscultoresPage = () => {
           {t.intro}
         </p>
       </section>
-
-      {/* B. Full-bleed slideshow */}
-      <SculptorsSlideshow />
 
       {/* C. Sculptor index */}
       <section className="px-6 md:px-12 py-16 md:py-20 bg-white">
