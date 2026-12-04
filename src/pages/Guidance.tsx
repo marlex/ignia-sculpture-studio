@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Header } from "@/components/ignia/Header";
 import { Footer } from "@/components/ignia/Footer";
 import { CrossSellBlock } from "@/components/ignia/CrossSellBlock";
+import { BookSessionModal } from "@/components/ignia/BookSessionModal";
 import { useLang } from "@/i18n/LanguageContext";
 import { Seo } from "@/components/Seo";
 import heroMacro from "@/assets/guidance-hero-macro.jpg";
@@ -55,6 +56,7 @@ const BODY_STYLE: React.CSSProperties = {
 const Guidance = () => {
   const lang = useLang();
 
+  const [bookOpen, setBookOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -71,6 +73,13 @@ const Guidance = () => {
     advisorsTitle: "Advisors",
     advisorsBody: "El mercado de la escultura premia a quien sabe leerlo: pocas piezas comparables, mucho peso en el ojo de quien lo conoce. Un advisor de Ignia te da esa lectura antes de comprometer tu dinero.",
     advisorsCta: "Explorar Advisors →",
+    bookTitle: "Reserva una sesión",
+    bookSubtitle: "Ya puedes reservar con nuestra primera advisor mientras incorporamos al resto.",
+    advisorBio: "Fundadora de Ignia. Criterio curatorial y de mercado de escultura, de primera mano.",
+    advisorSpecialty: "Mercado y valoración de escultura",
+    sessionDuration: "45 min",
+    bookCta: "Reservar sesión →",
+    morAdvisorsSoon: "Más advisors uniéndose próximamente.",
     wallStatement: "Ojos expertos sobre tu obra.",
     howTitle: "Cómo funciona",
     steps: [
@@ -101,6 +110,13 @@ const Guidance = () => {
     advisorsTitle: "Advisors",
     advisorsBody: "The sculpture market rewards those who know how to read it: few comparable pieces, a lot of weight in the eye of those who know it. An Ignia advisor gives you that reading before you commit your money.",
     advisorsCta: "Explore Advisors →",
+    bookTitle: "Book a session",
+    bookSubtitle: "You can already book with our first advisor while we bring on more.",
+    advisorBio: "Ignia's founder. Firsthand curatorial judgement and sculpture-market experience.",
+    advisorSpecialty: "Sculpture market and valuation",
+    sessionDuration: "45 min",
+    bookCta: "Book session →",
+    morAdvisorsSoon: "More advisors joining soon.",
     wallStatement: "Expert eyes on your work.",
     howTitle: "How it works",
     steps: [
@@ -315,6 +331,65 @@ const Guidance = () => {
           </div>
         </div>
       </section>
+
+      {/* 2b. RESERVA UNA SESIÓN */}
+      <section style={{ padding: "0 24px 120px", background: "#FFFFFF" }}>
+        <div style={{ maxWidth: 780, margin: "0 auto" }}>
+          <h2 style={{ ...H2_STYLE, marginBottom: 12, textAlign: "center" }}>{t.bookTitle}</h2>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666666", fontSize: 16, lineHeight: 1.6, textAlign: "center", margin: "0 0 48px" }}>
+            {t.bookSubtitle}
+          </p>
+          <div style={{ border: "1px solid #E5E5E5", padding: "36px 32px", display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
+            <div
+              style={{
+                width: 84, height: 84, flexShrink: 0, position: "relative", overflow: "hidden",
+                background: "linear-gradient(145deg, #1f1f1f 0%, #0a0a0a 55%, #000000 100%)",
+              }}
+            >
+              <span style={{
+                position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
+                fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, fontSize: 60, color: "#F2EEE4",
+                transform: "rotate(-10deg) scale(1.3) translate(-2%, 4%)",
+              }}>
+                MB
+              </span>
+            </div>
+            <div style={{ flex: "1 1 280px", minWidth: 220 }}>
+              <div style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, marginBottom: 4 }}>
+                Mariana Bolívar
+              </div>
+              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: "#666", marginBottom: 10 }}>
+                {t.advisorSpecialty}
+              </div>
+              <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#666", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+                {t.advisorBio}
+              </p>
+            </div>
+            <div style={{ textAlign: "right", flexShrink: 0 }}>
+              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 500, fontSize: 20, color: "#121212" }}>150€</div>
+              <div style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 13, color: "#666", marginBottom: 14 }}>{t.sessionDuration}</div>
+              <button
+                type="button"
+                onClick={() => setBookOpen(true)}
+                style={OUTLINE_BTN_DARK}
+                onMouseEnter={hoverIn}
+                onMouseLeave={hoverOut}
+              >
+                {t.bookCta}
+              </button>
+            </div>
+          </div>
+          <p style={{ fontFamily: "Hanken Grotesk, sans-serif", color: "#999", fontSize: 13, textAlign: "center", marginTop: 20 }}>
+            {t.morAdvisorsSoon}
+          </p>
+        </div>
+      </section>
+
+      <BookSessionModal
+        open={bookOpen}
+        onClose={() => setBookOpen(false)}
+        advisor={{ name: "Mariana Bolívar", specialty: t.advisorSpecialty, price: "150€", duration: t.sessionDuration }}
+      />
 
       {/* 3. BLOQUE TIPOGRÁFICO A SANGRE */}
       <section
