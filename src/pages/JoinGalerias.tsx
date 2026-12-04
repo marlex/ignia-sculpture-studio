@@ -230,9 +230,9 @@ const JoinGalerias = () => {
         <div style={{ background: "#0a0a0a", position: "relative", minHeight: 420 }}>
           <img
             src={heroGalerias}
-            alt="Sculpture lit against a dark background"
-            width={768}
-            height={1280}
+            alt="Museum-style sculpture gallery interior"
+            width={1344}
+            height={756}
             loading="eager"
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />

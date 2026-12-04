@@ -84,9 +84,9 @@ export const GalleriesBanner = () => {
         <div className="relative min-h-[420px] lg:min-h-0 bg-[#0a0a0a]">
           <img
             src={heroGalerias}
-            alt="Sculpture lit against a dark background"
-            width={768}
-            height={1280}
+            alt="Museum-style sculpture gallery interior"
+            width={1344}
+            height={756}
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
           />
