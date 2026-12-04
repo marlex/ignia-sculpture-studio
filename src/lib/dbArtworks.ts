@@ -25,6 +25,8 @@ export type DbWork = {
   authenticity: string;
   dimensions?: string;
   weight?: string;
+  availability?: "lista" | "bajo_pedido";
+  leadTime?: string;
 };
 
 export type DbArtistProfile = {
@@ -69,6 +71,8 @@ type RawArtwork = {
   glb_url: string | null;
   model_status: string | null;
   process_photo_urls: string[] | null;
+  availability: string | null;
+  lead_time: string | null;
 };
 
 const toDbWork = (a: RawArtwork, artist: DbArtistProfile | undefined, lang: Lang): DbWork => {
@@ -93,13 +97,15 @@ const toDbWork = (a: RawArtwork, artist: DbArtistProfile | undefined, lang: Lang
     authenticity: `#${a.id.slice(0, 8)}`,
     dimensions: a.dimensions?.trim() || undefined,
     weight: a.weight_kg != null ? String(a.weight_kg).replace(".", lang === "es" ? "," : ".") : undefined,
+    availability: a.availability === "bajo_pedido" ? "bajo_pedido" : "lista",
+    leadTime: a.lead_time?.trim() || undefined,
   };
 };
 
 async function fetchApprovedWithProfiles(): Promise<{ artworks: RawArtwork[]; profiles: Record<string, DbArtistProfile> }> {
   const { data: arts } = await supabase
     .from("artworks")
-    .select("id, artist_id, title, description, description_es, description_en, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls")
+    .select("id, artist_id, title, description, description_es, description_en, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls, availability, lead_time")
     .eq("status", "aprobada")
     .not("image_url", "is", null)
     .order("created_at", { ascending: false });
@@ -126,7 +132,7 @@ export async function fetchDbWorkBySlug(slug: string, lang: Lang): Promise<DbWor
   const id = slug.slice(3);
   const { data: a } = await supabase
     .from("artworks")
-    .select("id, artist_id, title, description, description_es, description_en, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls")
+    .select("id, artist_id, title, description, description_es, description_en, price, year, medium, dimensions, weight_kg, image_url, image_urls, glb_url, model_status, process_photo_urls, availability, lead_time")
     .eq("id", id)
     .eq("status", "aprobada")
     .maybeSingle();

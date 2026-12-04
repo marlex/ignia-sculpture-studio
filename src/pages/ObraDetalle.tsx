@@ -315,10 +315,21 @@ const ObraDetalle = () => {
             </div>
             <div className="mb-8">
               <div className="font-display font-medium text-[32px] text-ink">{o.price}</div>
+              {(o as any).availability === "bajo_pedido" && (
+                <div className="flex items-center gap-2 mt-2">
+                  <span className="w-[5px] h-[5px] rounded-full bg-ink shrink-0" />
+                  <span className="font-body text-[12px] font-medium uppercase tracking-[0.1em] text-ink">
+                    {lang === "es" ? "Bajo pedido" : "Made to order"}
+                  </span>
+                  {(o as any).leadTime && (
+                    <span className="font-body text-[12px] text-muted-line">· {(o as any).leadTime}</span>
+                  )}
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => setPriceInfoOpen(true)}
-                className="font-body text-[12px] text-muted-line underline-offset-4 hover:underline hover:opacity-65 transition-opacity mt-1"
+                className="font-body text-[12px] text-muted-line underline-offset-4 hover:underline hover:opacity-65 transition-opacity mt-1 block"
               >
                 {lang === "es" ? "Cómo se calcula este precio" : "How this price is calculated"}
               </button>

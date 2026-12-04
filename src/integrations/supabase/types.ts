@@ -83,9 +83,11 @@ export type Database = {
       artworks: {
         Row: {
           artist_id: string
+          availability: string
           created_at: string
           description: string | null
           dimensions: string | null
+          lead_time: string | null
           weight_kg: number | null
           id: string
           image_url: string | null
@@ -98,9 +100,11 @@ export type Database = {
         }
         Insert: {
           artist_id: string
+          availability?: string
           created_at?: string
           description?: string | null
           dimensions?: string | null
+          lead_time?: string | null
           weight_kg?: number | null
           id?: string
           image_url?: string | null
@@ -113,9 +117,11 @@ export type Database = {
         }
         Update: {
           artist_id?: string
+          availability?: string
           created_at?: string
           description?: string | null
           dimensions?: string | null
+          lead_time?: string | null
           weight_kg?: number | null
           id?: string
           image_url?: string | null
@@ -351,7 +357,7 @@ export type Database = {
         | "3d_activated"
         | "favorited"
         | "inquiry"
-      artwork_status: "pendiente" | "aprobada" | "rechazada"
+      artwork_status: "pendiente" | "aprobada" | "rechazada" | "retirada"
       gender_option:
         | "female"
         | "male"
@@ -492,7 +498,7 @@ export const Constants = {
         "favorited",
         "inquiry",
       ],
-      artwork_status: ["pendiente", "aprobada", "rechazada"],
+      artwork_status: ["pendiente", "aprobada", "rechazada", "retirada"],
       gender_option: [
         "female",
         "male",

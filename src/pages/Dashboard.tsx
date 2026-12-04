@@ -14,18 +14,41 @@ type Artwork = {
   title: string;
   medium: string | null;
   price: number | null;
-  status: "pendiente" | "aprobada" | "rechazada";
+  status: "pendiente" | "aprobada" | "rechazada" | "retirada";
 };
 
 const linkCellStyle: React.CSSProperties = {
   fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14,
-  color: "#121212", textDecoration: "underline",
+  color: "#121212", textDecoration: "underline", background: "none", border: "none",
+  cursor: "pointer", padding: 0,
 };
 
 const STATUS_LABEL: Record<Artwork["status"], string> = {
   pendiente: "En revisión",
   aprobada: "Activa",
   rechazada: "Rechazada",
+  retirada: "Retirada",
+};
+
+type ConfirmAction = { id: string; type: "retire" | "reactivate" | "delete" };
+
+const CONFIRM_COPY: Record<ConfirmAction["type"], { title: string; body: string; cta: string; danger?: boolean }> = {
+  retire: {
+    title: "Retirar obra",
+    body: "La obra dejará de verse en la web, pero conservamos su historial y la puedes reactivar luego.",
+    cta: "Retirar",
+  },
+  reactivate: {
+    title: "Reactivar obra",
+    body: "La obra volverá a verse en la web pública.",
+    cta: "Reactivar",
+  },
+  delete: {
+    title: "Eliminar obra",
+    body: "Esta obra nunca se publicó. Se eliminará por completo y no se puede deshacer.",
+    cta: "Eliminar",
+    danger: true,
+  },
 };
 
 export default function Dashboard() {
@@ -36,6 +59,26 @@ export default function Dashboard() {
   const [artworks, setArtworks] = useState<Artwork[]>([]);
   const [loadingArtworks, setLoadingArtworks] = useState(true);
   const [savingLang, setSavingLang] = useState(false);
+  const [actionLoading, setActionLoading] = useState<string | null>(null);
+  const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(null);
+
+  const runConfirmedAction = async () => {
+    if (!confirmAction) return;
+    const { id: artworkId, type } = confirmAction;
+    setActionLoading(artworkId);
+    setConfirmAction(null);
+    if (type === "retire") {
+      const { error } = await supabase.from("artworks").update({ status: "retirada" }).eq("id", artworkId);
+      if (!error) setArtworks((prev) => prev.map((a) => (a.id === artworkId ? { ...a, status: "retirada" } : a)));
+    } else if (type === "reactivate") {
+      const { error } = await supabase.from("artworks").update({ status: "aprobada" }).eq("id", artworkId);
+      if (!error) setArtworks((prev) => prev.map((a) => (a.id === artworkId ? { ...a, status: "aprobada" } : a)));
+    } else {
+      const { error } = await supabase.from("artworks").delete().eq("id", artworkId);
+      if (!error) setArtworks((prev) => prev.filter((a) => a.id !== artworkId));
+    }
+    setActionLoading(null);
+  };
 
   const updateLang = async (l: Lang) => {
     if (!user || savingLang) return;
@@ -228,7 +271,24 @@ export default function Dashboard() {
                           <td key={i} style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 15, color: "#121212", padding: "20px 8px", borderBottom: "1px solid #E5E5E5" }}>{c}</td>
                         ))}
                         <td style={{ padding: "20px 8px", borderBottom: "1px solid #E5E5E5" }}>
-                          <Link to={`/publicar/${o.id}`} style={linkCellStyle}>Editar →</Link>
+                          <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+                            <Link to={`/publicar/${o.id}`} style={linkCellStyle}>Editar →</Link>
+                            {o.status === "aprobada" && (
+                              <button type="button" disabled={actionLoading === o.id} onClick={() => setConfirmAction({ id: o.id, type: "retire" })} style={{ ...linkCellStyle, opacity: actionLoading === o.id ? 0.5 : 1 }}>
+                                Retirar
+                              </button>
+                            )}
+                            {o.status === "retirada" && (
+                              <button type="button" disabled={actionLoading === o.id} onClick={() => setConfirmAction({ id: o.id, type: "reactivate" })} style={{ ...linkCellStyle, opacity: actionLoading === o.id ? 0.5 : 1 }}>
+                                Reactivar
+                              </button>
+                            )}
+                            {o.status === "pendiente" && (
+                              <button type="button" disabled={actionLoading === o.id} onClick={() => setConfirmAction({ id: o.id, type: "delete" })} style={{ ...linkCellStyle, color: "#b00020", opacity: actionLoading === o.id ? 0.5 : 1 }}>
+                                Eliminar
+                              </button>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -337,6 +397,47 @@ export default function Dashboard() {
           )}
         </section>
       </div>
+
+      {confirmAction && (
+        <div
+          style={{ position: "fixed", inset: 0, background: "rgba(18,18,18,0.5)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 }}
+          onClick={() => setConfirmAction(null)}
+        >
+          <div
+            style={{ background: "#fff", maxWidth: 420, width: "90%", padding: "32px 28px" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 style={{ fontFamily: "'Albert Sans', sans-serif", fontWeight: 300, color: "#121212", fontSize: 22, margin: "0 0 12px" }}>
+              {CONFIRM_COPY[confirmAction.type].title}
+            </h2>
+            <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontSize: 15, color: "#666666", lineHeight: 1.5, margin: "0 0 28px" }}>
+              {CONFIRM_COPY[confirmAction.type].body}
+            </p>
+            <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
+              <button
+                type="button"
+                onClick={() => setConfirmAction(null)}
+                style={{ padding: "12px 20px", background: "#fff", color: "#121212", border: "1px solid #121212", fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 500, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer" }}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={runConfirmedAction}
+                style={{
+                  padding: "12px 20px",
+                  background: CONFIRM_COPY[confirmAction.type].danger ? "#b00020" : "#121212",
+                  color: "#fff",
+                  border: `1px solid ${CONFIRM_COPY[confirmAction.type].danger ? "#b00020" : "#121212"}`,
+                  fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 500, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", cursor: "pointer",
+                }}
+              >
+                {CONFIRM_COPY[confirmAction.type].cta}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

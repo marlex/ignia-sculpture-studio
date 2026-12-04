@@ -50,6 +50,8 @@ export default function Publicar() {
   const [peso, setPeso] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
+  const [availability, setAvailability] = useState<"lista" | "bajo_pedido">("lista");
+  const [leadTime, setLeadTime] = useState("");
   const [images, setImages] = useState<ImageItem[]>([]);
   const [mainImageIndex, setMainImageIndex] = useState(0);
   const [video, setVideo] = useState<File | null>(null);
@@ -74,7 +76,7 @@ export default function Publicar() {
     if (!hydrated) return;
     if (firstRun.current) { firstRun.current = false; return; }
     setTouched(true);
-  }, [hydrated, title, yearVal, medium, alto, ancho, profundo, peso, price, description, images, mainImageIndex, video, existingVideoUrl, processStory, processImages]);
+  }, [hydrated, title, yearVal, medium, alto, ancho, profundo, peso, price, description, availability, leadTime, images, mainImageIndex, video, existingVideoUrl, processStory, processImages]);
 
   const dirty = !submitted && touched;
 
@@ -92,7 +94,7 @@ export default function Publicar() {
     (async () => {
       const { data, error: fetchErr } = await supabase
         .from("artworks")
-        .select("id, artist_id, title, description, image_url, image_urls, price, year, medium, dimensions, weight_kg, video_url, model_status, process_story, process_photo_urls, status")
+        .select("id, artist_id, title, description, image_url, image_urls, price, year, medium, dimensions, weight_kg, video_url, model_status, process_story, process_photo_urls, status, availability, lead_time")
         .eq("id", id)
         .eq("artist_id", user.id)
         .maybeSingle();
@@ -111,6 +113,8 @@ export default function Publicar() {
       setPeso(data.weight_kg != null ? String(data.weight_kg) : "");
       setPrice(data.price != null ? String(data.price) : "");
       setDescription(data.description || "");
+      setAvailability(data.availability === "bajo_pedido" ? "bajo_pedido" : "lista");
+      setLeadTime(data.lead_time || "");
       const allImageUrls = [data.image_url, ...(data.image_urls || [])].filter(Boolean) as string[];
       setImages(allImageUrls.map((url) => ({ key: url, url })));
       setMainImageIndex(0);
@@ -210,6 +214,8 @@ export default function Publicar() {
         medium: medium || null,
         dimensions,
         weight_kg: peso ? Number(peso.replace(",", ".")) : null,
+        availability,
+        lead_time: availability === "bajo_pedido" ? (leadTime || null) : null,
         video_url: videoUrl,
         model_status: modelStatus,
         process_story: processStory || null,
@@ -291,7 +297,7 @@ export default function Publicar() {
         <form onSubmit={onSubmit}>
           {isEdit && status && (
             <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 13, color: "#999", marginTop: -32, marginBottom: 40 }}>
-              Estado actual: {status === "pendiente" ? "En revisión" : status === "aprobada" ? "Activa" : "Rechazada"}
+              Estado actual: {status === "pendiente" ? "En revisión" : status === "aprobada" ? "Activa" : status === "retirada" ? "Retirada" : "Rechazada"}
             </p>
           )}
           <div style={{ display: "flex", gap: 32, borderBottom: "1px solid #E5E5E5", marginBottom: 40 }}>
@@ -358,6 +364,33 @@ export default function Publicar() {
                 );
               })()}
             </Field>
+            <div style={fieldWrap}>
+              <label style={fieldLabel}>Disponibilidad</label>
+              <div style={{ display: "flex", gap: 24, marginBottom: availability === "bajo_pedido" ? 16 : 0 }}>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "Hanken Grotesk, sans-serif", fontSize: 15, color: "#121212", cursor: "pointer" }}>
+                  <input type="radio" name="availability" checked={availability === "lista"} onChange={() => setAvailability("lista")} />
+                  Lista para envío
+                </label>
+                <label style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "Hanken Grotesk, sans-serif", fontSize: 15, color: "#121212", cursor: "pointer" }}>
+                  <input type="radio" name="availability" checked={availability === "bajo_pedido"} onChange={() => setAvailability("bajo_pedido")} />
+                  Bajo pedido
+                </label>
+              </div>
+              {availability === "bajo_pedido" && (
+                <>
+                  <input
+                    required
+                    placeholder="Ej. 6-8 semanas"
+                    value={leadTime}
+                    onChange={(e) => setLeadTime(e.target.value)}
+                    style={fieldInput}
+                  />
+                  <p style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14, color: "#666", marginTop: 8 }}>
+                    Se muestra al coleccionista en la ficha de la obra, en vez del plazo de envío estándar de 48h.
+                  </p>
+                </>
+              )}
+            </div>
             <Field label="Descripción"><textarea rows={4} value={description} onChange={(e) => setDescription(e.target.value)} style={{ ...fieldInput, resize: "vertical" }} /></Field>
             <Field label="Fotos de la obra (jpg/png)">
               <FileDropzone
