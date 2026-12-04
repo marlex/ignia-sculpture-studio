@@ -756,7 +756,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                     to={`/obra/${w.slug}`}
                     className={`group snap-start block ${others.length === 1 ? "w-full" : "shrink-0 w-[260px] sm:w-[300px] md:w-[360px]"}`}
                   >
-                    <div className={`${others.length === 1 ? "aspect-[21/9]" : "aspect-[4/5]"} bg-secondary overflow-hidden mb-4`}>
+                    <div className="aspect-[4/5] bg-secondary overflow-hidden mb-4">
                       <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                     </div>
                     <div className="font-display font-medium text-[18px] text-ink leading-tight mb-1">{w.title}</div>
