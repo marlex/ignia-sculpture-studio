@@ -7,7 +7,7 @@ import NotFound from "@/pages/NotFound";
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then(m => ({ default: m.GlbViewer })));
 import { useLang } from "@/i18n/LanguageContext";
 import { getWorkBySlug, WORKS } from "@/data/igniaWorks";
-import { fetchDbWorkBySlug, type DbWork } from "@/lib/dbArtworks";
+import { fetchDbWorkBySlug, fetchDbArtistBySlug, type DbWork, type DbArtistProfile } from "@/lib/dbArtworks";
 import { ChevronLeft, ChevronRight, MessageCircle, Link2, Mail, ChevronDown, Info, X } from "lucide-react";
 import { ExpandButton } from "@/components/ignia/ExpandButton";
 import { AdaptiveImage } from "@/components/ignia/AdaptiveImage";
@@ -65,6 +65,15 @@ const ObraDetalle = () => {
   }, [slug, lang, staticWork]);
 
   const o = staticWork || dbWork;
+
+  const [dbArtist, setDbArtist] = useState<{ profile: DbArtistProfile; works: DbWork[] } | undefined>(undefined);
+
+  useEffect(() => {
+    if (!isDbWork || !o) { setDbArtist(undefined); return; }
+    let alive = true;
+    fetchDbArtistBySlug(artistSlug(o.artist), lang).then((res) => { if (alive) setDbArtist(res); });
+    return () => { alive = false; };
+  }, [isDbWork, o, lang]);
 
   const photos = o ? [o.image, ...(o.extraImages || [])] : [];
   const hasGallery = photos.length >= 2;
@@ -611,12 +620,16 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
             {(() => {
               const slug = artistSlug(o.artist);
               const bio = BIOS[slug];
-              if (!bio) return null;
-              const bioText = lang === "es" ? bio.bioEs : bio.bioEn;
+              const dbProfile = isDbWork ? dbArtist?.profile : undefined;
+              if (!bio && !dbProfile) return null;
+              const bioText = bio ? (lang === "es" ? bio.bioEs : bio.bioEn) : (dbProfile?.bio || "");
               const firstDot = bioText.indexOf(". ");
-              const location = firstDot > 0 && firstDot < 60 ? bioText.slice(0, firstDot) : "";
-              const rest = location ? bioText.slice(firstDot + 2) : bioText;
+              const location = bio
+                ? (firstDot > 0 && firstDot < 60 ? bioText.slice(0, firstDot) : "")
+                : (dbProfile?.origin || "");
+              const rest = bio && location ? bioText.slice(firstDot + 2) : bioText;
               const short = rest.length > 180 ? rest.slice(0, 180).trimEnd() + "…" : rest;
+              const portrait = bio?.retrato || dbProfile?.avatar_url || undefined;
               const initials = o.artist.split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase();
               const female = /a$/i.test(o.artist.split(/\s+/)[0] || "");
               const header = lang === "es"
@@ -627,8 +640,8 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                 <div className="mt-10 pt-8 border-t border-[#E8E8E8]">
                   <p className="font-body text-[12px] tracking-[0.18em] uppercase text-muted-line mb-4">{header}</p>
                   <Link to={`/perfil/escultor/${slug}`} className="flex items-center gap-3 mb-4 w-fit hover:opacity-80 transition-opacity">
-                    {bio.retrato ? (
-                      <img src={bio.retrato} alt={o.artist} loading="lazy" decoding="async" className="w-12 h-12 rounded-full object-cover" />
+                    {portrait ? (
+                      <img src={portrait} alt={o.artist} loading="lazy" decoding="async" className="w-12 h-12 rounded-full object-cover" />
                     ) : (
                       <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center font-body text-[13px] text-ink">{initials}</div>
                     )}
@@ -637,7 +650,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                       {location && <div className="font-body text-[13px] text-gray">{location}</div>}
                     </div>
                   </Link>
-                  <p className="font-body text-[14px] font-normal text-gray leading-relaxed mb-4">{short}</p>
+                  {short && <p className="font-body text-[14px] font-normal text-gray leading-relaxed mb-4">{short}</p>}
                   <Link
                     to={`/perfil/escultor/${slug}`}
                     className="font-body text-[14px] text-ink underline-offset-4 hover:underline"
@@ -652,10 +665,18 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
       </section>
 
       {(() => {
-        const others = WORKS
-          .filter(w => w.slug !== o.slug && w[lang].artist === o.artist)
-          .slice(0, 4)
-          .map(w => getWorkBySlug(w.slug, lang));
+        type RelatedWork = { key: string; slug: string; title: string; price: string; image: string };
+        const others: RelatedWork[] = isDbWork
+          ? (dbArtist?.works || [])
+              .filter(w => w.id !== (o as DbWork).id)
+              .slice(0, 4)
+              .map(w => ({ key: w.id, slug: w.slug, title: w.title, price: w.price, image: w.image }))
+          : WORKS
+              .filter(w => w.slug !== o.slug && w[lang].artist === o.artist)
+              .slice(0, 4)
+              .map(w => getWorkBySlug(w.slug, lang))
+              .filter((w): w is NonNullable<typeof w> => Boolean(w))
+              .map(w => ({ key: w.slug, slug: w.slug, title: w.title, price: w.price, image: w.image }));
         if (others.length < 2) return null;
         const heading = lang === "es" ? `Más obras de ${o.artist}` : `More works by ${o.artist}`;
         const artistProfileSlug = artistSlug(o.artist);
@@ -667,7 +688,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
               </Link>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {others.map(w => (
-                  <Link key={w.slug} to={`/obra/${w.slug}`} className="group block">
+                  <Link key={w.key} to={`/obra/${w.slug}`} className="group block">
                     <div className="aspect-square bg-secondary overflow-hidden mb-3">
                       <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" />
                     </div>
