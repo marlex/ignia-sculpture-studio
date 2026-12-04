@@ -751,8 +751,12 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
               </div>
               <div className="flex gap-6 md:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-6 px-6 md:mx-0 md:px-0">
                 {others.map(w => (
-                  <Link key={w.key} to={`/obra/${w.slug}`} className="group shrink-0 w-[260px] sm:w-[300px] md:w-[360px] snap-start block">
-                    <div className="aspect-[4/5] bg-secondary overflow-hidden mb-4">
+                  <Link
+                    key={w.key}
+                    to={`/obra/${w.slug}`}
+                    className={`group shrink-0 snap-start block ${others.length === 1 ? "w-full sm:w-[480px] md:w-[620px]" : "w-[260px] sm:w-[300px] md:w-[360px]"}`}
+                  >
+                    <div className={`${others.length === 1 ? "aspect-[16/10]" : "aspect-[4/5]"} bg-secondary overflow-hidden mb-4`}>
                       <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                     </div>
                     <div className="font-display font-medium text-[18px] text-ink leading-tight mb-1">{w.title}</div>
