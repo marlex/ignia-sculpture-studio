@@ -647,7 +647,16 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
                   {portrait ? (
                     <img src={portrait} alt={o.artist} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center font-display font-medium text-[64px] text-ink">{initials}</div>
+                    <div
+                      className="w-full h-full flex items-center justify-center font-display font-light text-[clamp(40px,6vw,68px)] tracking-[0.03em]"
+                      style={{
+                        background: "radial-gradient(circle at 32% 28%, #55534c 0%, #1a1a18 68%, #0c0c0b 100%)",
+                        color: "#F2EEE4",
+                        boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.10), inset 0 1px 24px rgba(0,0,0,0.35)",
+                      }}
+                    >
+                      {initials}
+                    </div>
                   )}
                 </div>
               </Link>
