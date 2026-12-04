@@ -3,6 +3,7 @@ import { useParams, Link, useSearchParams } from "react-router-dom";
 import { PurchaseModal } from "@/components/ignia/PurchaseModal";
 import { Header } from "@/components/ignia/Header";
 import { Footer } from "@/components/ignia/Footer";
+import { GuidanceBanner } from "@/components/ignia/home/GuidanceBanner";
 import NotFound from "@/pages/NotFound";
 const GlbViewer = lazy(() => import("@/components/ignia/GlbViewer").then(m => ({ default: m.GlbViewer })));
 import { useLang } from "@/i18n/LanguageContext";
@@ -843,6 +844,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
         </div>
       )}
 
+      <GuidanceBanner />
       <Footer />
       <PurchaseModal
         open={buyOpen}
