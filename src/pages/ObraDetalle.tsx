@@ -15,6 +15,7 @@ import { BIOS } from "@/pages/PerfilEscultor";
 import { artistSlug } from "@/lib/artistSlug";
 import { supabase } from "@/integrations/supabase/client";
 import { Seo } from "@/components/Seo";
+import { StructuredData } from "@/components/StructuredData";
 import { Logo } from "@/components/ignia/Logo";
 import { getCertificate, formatRegisteredDate } from "@/lib/certificates";
 
@@ -220,6 +221,30 @@ const ObraDetalle = () => {
     ? `${(o.description || "").replace(/\s+/g, " ").trim().slice(0, 137)} ${o.material}, ${o.year}. ${o.price}.`
     : "";
 
+  const productSchema = o ? (() => {
+    const priceNum = Number(String(o.price).replace(/[^\d]/g, ""));
+    const absoluteImage = o.image.startsWith("http") ? o.image : `https://igniainstitution.com${o.image}`;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: o.title,
+      image: [absoluteImage],
+      description: (o.description || "").replace(/\s+/g, " ").trim(),
+      brand: { "@type": "Person", name: o.artist },
+      material: o.material,
+      ...(priceNum > 0 ? {
+        offers: {
+          "@type": "Offer",
+          url: `https://igniainstitution.com/obra/${slug}`,
+          priceCurrency: "EUR",
+          price: priceNum,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+        },
+      } : {}),
+    };
+  })() : null;
+
 
   const next = () => setIdx((idx + 1) % photos.length);
   const prev = () => setIdx((idx + photos.length - 1) % photos.length);
@@ -229,6 +254,7 @@ const ObraDetalle = () => {
   return (
     <main className="pt-40 bg-white">
       <Seo title={seoTitle} description={seoDescription} path={`/obra/${slug}`} image={o?.image} type="article" />
+      {productSchema && <StructuredData data={productSchema} />}
       <Header theme="light" />
 
       <section className="px-6 md:px-12 pt-10 pb-20 md:pb-14">
