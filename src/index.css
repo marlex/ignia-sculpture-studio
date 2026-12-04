@@ -157,6 +157,14 @@
     text-transform: uppercase;
     color: hsl(var(--gray));
   }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Mobile: 40px top/bottom for all main blocks except hero and banner */

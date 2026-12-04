@@ -198,7 +198,7 @@ const ObraDetalle = () => {
   const [specsOpen, setSpecsOpen] = useState(true);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
-  const [shipOpen, setShipOpen] = useState(true);
+  const [shipOpen, setShipOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(true);
   const [priceInfoOpen, setPriceInfoOpen] = useState(false);
   const [buyOpen, setBuyOpen] = useState(false);
@@ -617,83 +617,85 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
               </button>
             </div>
 
-            {(() => {
-              const slug = artistSlug(o.artist);
-              const bio = BIOS[slug];
-              const dbProfile = isDbWork ? dbArtist?.profile : undefined;
-              if (!bio && !dbProfile) return null;
-              const bioText = bio ? (lang === "es" ? bio.bioEs : bio.bioEn) : (dbProfile?.bio || "");
-              const firstDot = bioText.indexOf(". ");
-              const location = bio
-                ? (firstDot > 0 && firstDot < 60 ? bioText.slice(0, firstDot) : "")
-                : (dbProfile?.origin || "");
-              const rest = bio && location ? bioText.slice(firstDot + 2) : bioText;
-              const short = rest.length > 180 ? rest.slice(0, 180).trimEnd() + "…" : rest;
-              const portrait = bio?.retrato || dbProfile?.avatar_url || undefined;
-              const initials = o.artist.split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase();
-              const female = /a$/i.test(o.artist.split(/\s+/)[0] || "");
-              const header = lang === "es"
-                ? (female ? "SOBRE LA ARTISTA" : "SOBRE EL ARTISTA")
-                : "ABOUT THE ARTIST";
-              const viewProfile = lang === "es" ? "Ver perfil completo →" : "View full profile →";
-              return (
-                <div className="mt-10 pt-8 border-t border-[#E8E8E8]">
-                  <p className="font-body text-[12px] tracking-[0.18em] uppercase text-muted-line mb-4">{header}</p>
-                  <Link to={`/perfil/escultor/${slug}`} className="flex items-center gap-3 mb-4 w-fit hover:opacity-80 transition-opacity">
-                    {portrait ? (
-                      <img src={portrait} alt={o.artist} loading="lazy" decoding="async" className="w-12 h-12 rounded-full object-cover" />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center font-body text-[13px] text-ink">{initials}</div>
-                    )}
-                    <div>
-                      <div className="font-display font-medium text-[28px] text-ink leading-tight">{o.artist}</div>
-                      {location && <div className="font-body text-[13px] text-gray">{location}</div>}
-                    </div>
-                  </Link>
-                  {short && <p className="font-body text-[14px] font-normal text-gray leading-relaxed mb-4">{short}</p>}
-                  <Link
-                    to={`/perfil/escultor/${slug}`}
-                    className="font-body text-[14px] text-ink underline-offset-4 hover:underline"
-                  >
-                    {viewProfile}
-                  </Link>
-                </div>
-              );
-            })()}
           </div>
         </div>
       </section>
+
+      {(() => {
+        const slug = artistSlug(o.artist);
+        const bio = BIOS[slug];
+        const dbProfile = isDbWork ? dbArtist?.profile : undefined;
+        if (!bio && !dbProfile) return null;
+        const bioText = bio ? (lang === "es" ? bio.bioEs : bio.bioEn) : (dbProfile?.bio || "");
+        const firstDot = bioText.indexOf(". ");
+        const location = bio
+          ? (firstDot > 0 && firstDot < 60 ? bioText.slice(0, firstDot) : "")
+          : (dbProfile?.origin || "");
+        const rest = bio && location ? bioText.slice(firstDot + 2) : bioText;
+        const portrait = bio?.retrato || dbProfile?.avatar_url || undefined;
+        const initials = o.artist.split(/\s+/).slice(0, 2).map(s => s[0]).join("").toUpperCase();
+        const female = /a$/i.test(o.artist.split(/\s+/)[0] || "");
+        const header = lang === "es"
+          ? (female ? "SOBRE LA ARTISTA" : "SOBRE EL ARTISTA")
+          : "ABOUT THE ARTIST";
+        const viewProfile = lang === "es" ? "Ver perfil completo →" : "View full profile →";
+        return (
+          <section className="bg-surface px-6 md:px-12 py-16 md:py-24">
+            <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 md:gap-20 items-center">
+              <Link to={`/perfil/escultor/${slug}`} className="group block w-full max-w-[280px] md:max-w-none mx-auto md:mx-0">
+                <div className="aspect-square w-full overflow-hidden rounded-full bg-secondary">
+                  {portrait ? (
+                    <img src={portrait} alt={o.artist} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center font-display font-medium text-[64px] text-ink">{initials}</div>
+                  )}
+                </div>
+              </Link>
+              <div>
+                <p className="eyebrow mb-4">{header}</p>
+                <Link to={`/perfil/escultor/${slug}`} className="inline-block hover:opacity-70 transition-opacity">
+                  <h2 className="font-display font-medium text-[clamp(32px,4vw,52px)] tracking-[-0.02em] text-ink leading-[1.05] mb-2">{o.artist}</h2>
+                </Link>
+                {location && <div className="font-body text-[13px] uppercase tracking-[0.14em] text-muted-line mb-6">{location}</div>}
+                {rest && <p className="font-body text-[17px] font-normal text-gray leading-relaxed max-w-[620px] mb-8">{rest}</p>}
+                <Link to={`/perfil/escultor/${slug}`} className="link-arrow">{viewProfile}</Link>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {(() => {
         type RelatedWork = { key: string; slug: string; title: string; price: string; image: string };
         const others: RelatedWork[] = isDbWork
           ? (dbArtist?.works || [])
               .filter(w => w.id !== (o as DbWork).id)
-              .slice(0, 4)
               .map(w => ({ key: w.id, slug: w.slug, title: w.title, price: w.price, image: w.image }))
           : WORKS
               .filter(w => w.slug !== o.slug && w[lang].artist === o.artist)
-              .slice(0, 4)
               .map(w => getWorkBySlug(w.slug, lang))
               .filter((w): w is NonNullable<typeof w> => Boolean(w))
               .map(w => ({ key: w.slug, slug: w.slug, title: w.title, price: w.price, image: w.image }));
         if (others.length < 2) return null;
-        const heading = lang === "es" ? `Más obras de ${o.artist}` : `More works by ${o.artist}`;
+        const heading = lang === "es" ? "Más obras de" : "More works by";
         const artistProfileSlug = artistSlug(o.artist);
+        const viewProfile = lang === "es" ? "Ver perfil completo →" : "View full profile →";
         return (
-          <section className="px-6 md:px-12 pb-20">
-            <div className="max-w-[1280px] mx-auto">
-              <Link to={`/perfil/escultor/${artistProfileSlug}`} className="inline-block hover:opacity-80 transition-opacity mb-8">
-                <h2 className="font-display font-medium text-[clamp(22px,2.4vw,32px)] tracking-[-0.01em] text-ink">{heading}</h2>
-              </Link>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <section className="bg-white px-6 md:px-12 py-16 md:py-24 overflow-hidden">
+            <div className="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12">
+              <div>
+                <p className="eyebrow mb-4">{heading}</p>
+                <h2 className="font-display font-medium text-[clamp(26px,2.8vw,36px)] tracking-[-0.02em] text-ink leading-tight mb-6">{o.artist}</h2>
+                <Link to={`/perfil/escultor/${artistProfileSlug}`} className="link-arrow">{viewProfile}</Link>
+              </div>
+              <div className="flex gap-6 md:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-6 px-6 md:mx-0 md:px-0">
                 {others.map(w => (
-                  <Link key={w.key} to={`/obra/${w.slug}`} className="group block">
-                    <div className="aspect-square bg-secondary overflow-hidden mb-3">
-                      <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]" />
+                  <Link key={w.key} to={`/obra/${w.slug}`} className="group shrink-0 w-[260px] sm:w-[300px] md:w-[360px] snap-start block">
+                    <div className="aspect-[4/5] bg-secondary overflow-hidden mb-4">
+                      <img src={w.image} alt={w.title} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
                     </div>
-                    <div className="font-body text-[14px] text-ink">{w.title}</div>
-                    <div className="font-body text-[14px] text-ink">{w.price}</div>
+                    <div className="font-display font-medium text-[18px] text-ink leading-tight mb-1">{w.title}</div>
+                    <div className="font-body text-[14px] text-gray">{w.price}</div>
                   </Link>
                 ))}
               </div>
