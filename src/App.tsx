@@ -65,6 +65,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/login" element={<Login />} />
               <Route path="/publicar" element={<Publicar />} />
+              <Route path="/publicar/:id" element={<Publicar />} />
               <Route path="/perfil-artista" element={<PerfilArtista />} />
               <Route path="/invitacion-artista" element={<InvitacionArtista />} />
               <Route path="/invite-artist" element={<InvitacionArtista />} />

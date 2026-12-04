@@ -17,6 +17,11 @@ type Artwork = {
   status: "pendiente" | "aprobada" | "rechazada";
 };
 
+const linkCellStyle: React.CSSProperties = {
+  fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 14,
+  color: "#121212", textDecoration: "underline",
+};
+
 const STATUS_LABEL: Record<Artwork["status"], string> = {
   pendiente: "En revisión",
   aprobada: "Activa",
@@ -211,7 +216,7 @@ export default function Dashboard() {
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead>
                     <tr>
-                      {["Título", "Material", "Precio", "Estado"].map((h) => (
+                      {["Título", "Material", "Precio", "Estado", ""].map((h) => (
                         <th key={h} style={{ textAlign: "left", fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "#666666", padding: "16px 8px", borderBottom: "1px solid #E5E5E5" }}>{h}</th>
                       ))}
                     </tr>
@@ -222,6 +227,9 @@ export default function Dashboard() {
                         {[o.title, o.medium || "—", o.price ? `€${o.price.toLocaleString("es-ES")}` : "—", STATUS_LABEL[o.status]].map((c, i) => (
                           <td key={i} style={{ fontFamily: "Hanken Grotesk, sans-serif", fontWeight: 400, fontSize: 15, color: "#121212", padding: "20px 8px", borderBottom: "1px solid #E5E5E5" }}>{c}</td>
                         ))}
+                        <td style={{ padding: "20px 8px", borderBottom: "1px solid #E5E5E5" }}>
+                          <Link to={`/publicar/${o.id}`} style={linkCellStyle}>Editar →</Link>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
