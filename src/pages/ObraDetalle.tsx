@@ -737,7 +737,7 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
               .map(w => getWorkBySlug(w.slug, lang))
               .filter((w): w is NonNullable<typeof w> => Boolean(w))
               .map(w => ({ key: w.slug, slug: w.slug, title: w.title, price: w.price, image: w.image }));
-        if (others.length < 2) return null;
+        if (others.length < 1) return null;
         const heading = lang === "es" ? "Más obras de" : "More works by";
         const artistProfileSlug = artistSlug(o.artist);
         const viewProfile = lang === "es" ? "Ver perfil completo →" : "View full profile →";
