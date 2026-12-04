@@ -52,7 +52,7 @@ const EscultoresPage = () => {
       <Header theme="light" />
 
       {/* A. Typographic opening */}
-      <section className="px-6 md:px-12 pt-16 pb-20 md:pb-24 bg-white max-w-[820px]">
+      <section className="px-6 md:px-12 pt-16 pb-6 md:pb-8 bg-white max-w-[820px]">
         <div className="eyebrow mb-4">{t.kicker}</div>
         <h1 className="font-display font-medium text-[clamp(40px,6vw,88px)] tracking-[-0.02em] text-ink leading-[1.02] mb-6">
           {t.title}
@@ -63,10 +63,8 @@ const EscultoresPage = () => {
       </section>
 
       {/* C. Sculptor index */}
-      <section className="px-6 md:px-12 py-16 md:py-20 bg-white">
+      <section className="px-6 md:px-12 pt-0 pb-16 md:pb-20 bg-white">
         <div className="max-w-[1280px] mx-auto">
-          <div className="font-body text-[12px] uppercase tracking-[0.14em] text-muted-line mb-8">{t.indexKicker}</div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-x-10 md:gap-y-16">
             {roster.map((a) => (
               <Link
