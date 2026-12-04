@@ -643,22 +643,22 @@ className="flex-1 flex flex-col items-center gap-1 bg-white border border-ink ro
           <section className="bg-surface px-6 md:px-12 py-16 md:py-24">
             <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 md:gap-20 items-center">
               <Link to={`/perfil/escultor/${slug}`} className="group block w-full max-w-[280px] md:max-w-none mx-auto md:mx-0">
-                <div className="aspect-square w-full overflow-hidden rounded-full bg-secondary">
+                <div className="aspect-square w-full overflow-hidden bg-secondary">
                   {portrait ? (
                     <img src={portrait} alt={o.artist} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   ) : (
                     <div
                       className="relative w-full h-full"
-                      style={{ background: "radial-gradient(circle at 38% 32%, #1f1f1f 0%, #090909 60%, #000000 100%)" }}
+                      style={{ background: "linear-gradient(145deg, #1f1f1f 0%, #0a0a0a 55%, #000000 100%)" }}
                     >
                       <span
-                        className="absolute inset-0 flex items-center justify-center font-display font-light leading-none select-none"
+                        className="absolute inset-0 flex items-center justify-center font-display font-light leading-none select-none whitespace-nowrap"
                         style={{
-                          fontSize: "clamp(120px, 15vw, 210px)",
-                          letterSpacing: "-0.04em",
+                          fontSize: "clamp(180px, 24vw, 300px)",
+                          letterSpacing: "-0.07em",
                           color: "#F2EEE4",
-                          transform: "translate(2%, 6%) scale(1.15)",
-                          textShadow: "0 2px 40px rgba(0,0,0,0.5)",
+                          transform: "rotate(-7deg) scale(1.3) translate(-1%, 2%)",
+                          textShadow: "0 2px 50px rgba(0,0,0,0.55)",
                         }}
                       >
                         {initials}
