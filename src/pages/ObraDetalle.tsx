@@ -186,11 +186,11 @@ const ObraDetalle = () => {
   }
 
   const [copied, setCopied] = useState(false);
-  const [specsOpen, setSpecsOpen] = useState(false);
+  const [specsOpen, setSpecsOpen] = useState(true);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
-  
-  const [shipOpen, setShipOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
+
+  const [shipOpen, setShipOpen] = useState(true);
+  const [authOpen, setAuthOpen] = useState(true);
   const [priceInfoOpen, setPriceInfoOpen] = useState(false);
   const [buyOpen, setBuyOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
